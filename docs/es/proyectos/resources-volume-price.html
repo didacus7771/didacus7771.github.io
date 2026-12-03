@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Volumen o precio? Recursos naturales, 2010-2025 · Diego Robledo</title>
+<meta name="description" content="¿Cómo cambió el peso de los recursos naturales (hidrocarburos, minería y ganadería) en la economía argentina entre 2010 y 2025, y cuánto de ese cambio fue producción real y cuánto efecto precio?">
+<link rel="alternate" hreflang="es" href="https://didacus7771.github.io/es/proyectos/resources-volume-price.html">
+<link rel="alternate" hreflang="en" href="https://didacus7771.github.io/projects/resources-volume-price.html">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<header class="barra">
+<div class="barra-interior">
+<a class="marca" href="../index.html">Diego Robledo</a>
+<a class="idioma" href="../../projects/resources-volume-price.html" hreflang="en" lang="en" aria-label="Ver esta página en inglés">English</a>
+</div>
+</header>
+<main id="contenido">
+<article class="relato">
+<p class="volver"><a href="../index.html">← Volver al inicio</a></p>
+<h1>¿Volumen o precio? El peso de los recursos naturales en la economía argentina, 2010-2025</h1>
+<dl class="ficha">
+<dt>Pregunta</dt>
+<dd>¿Cómo cambió el peso de los recursos naturales (hidrocarburos, minería y ganadería) en la economía argentina entre 2010 y 2025, y cuánto de ese cambio fue producción real y cuánto efecto precio?</dd>
+<dt>Año</dt>
+<dd>2026</dd>
+<dt>Herramientas</dt>
+<dd>Python (pandas), PostgreSQL en Docker, Power BI</dd>
+</dl>
+
+<section class="seccion">
+<h2>Qué hice</h2>
+<ol class="pasos">
+<li>
+<p>Descargué del INDEC el archivo de valor bruto de producción y valor agregado bruto por rama de actividad (base 2004). Para cada rama separé el cambio de su participación en dos partes que suman exacto: el efecto volumen y el efecto precio. La primera página del tablero muestra la respuesta para ganadería, hidrocarburos y minería metalífera.</p>
+<figure>
+<img src="../../assets/img/resources-volume-price/01-respuesta.png" alt="Página 1: tarjetas con el cambio total, el efecto volumen y el efecto precio de ganadería, hidrocarburos y minería metalífera, y barras con los dos efectos por rama" width="1600" height="926" loading="lazy">
+<figcaption>Página 1 del tablero: cambio total, efecto volumen y efecto precio de cada rama, 2010-2025.</figcaption>
+</figure>
+</li>
+<li>
+<p>Calculé la participación de cada rama a precios corrientes y en volumen, con la misma escala, y el precio relativo que une las dos. Cargué los datos en PostgreSQL, que corre en Docker: 9 tablas y 5 vistas.</p>
+<figure>
+<img src="../../assets/img/resources-volume-price/02-participacion.png" alt="Página 2: líneas de participación a precios corrientes y en volumen, y líneas del índice de precio relativo de las tres ramas" width="1600" height="926" loading="lazy">
+<figcaption>Página 2: participación a precios corrientes y en volumen, y precio relativo.</figcaption>
+</figure>
+</li>
+<li>
+<p>Repetí la descomposición año por año y en bloques fijos de 5 años. Fijé los cortes antes de mirar los resultados.</p>
+<figure>
+<img src="../../assets/img/resources-volume-price/03-anio-por-anio.png" alt="Página 3: barras anuales con el efecto volumen y el efecto precio de la rama elegida, y tabla de efectos por período" width="1600" height="926" loading="lazy">
+<figcaption>Página 3: efecto volumen y efecto precio de cada año, y acumulado por bloques de 5 años.</figcaption>
+</figure>
+</li>
+<li>
+<p>Medí cuánto aportó cada rama al crecimiento real de cada año, con un cálculo de control a precios del año anterior para corregir el sesgo de una base vieja.</p>
+<figure>
+<img src="../../assets/img/resources-volume-price/04-motores.png" alt="Página 4: barras del aporte de cada grupo al crecimiento real y líneas del aporte acumulado de las tres ramas" width="1600" height="926" loading="lazy">
+<figcaption>Página 4: aporte de cada rama al crecimiento real, anual y acumulado.</figcaption>
+</figure>
+</li>
+<li>
+<p>Agregué el valor retenido: qué parte del valor de producción de cada rama queda como valor agregado.</p>
+<figure>
+<img src="../../assets/img/resources-volume-price/05-valor-retenido.png" alt="Página 5: líneas del valor agregado sobre el valor de producción y tabla de 2025 por rama" width="1600" height="926" loading="lazy">
+<figcaption>Página 5: valor agregado sobre valor de producción, por rama.</figcaption>
+</figure>
+</li>
+<li>
+<p>Cerré el tablero con la fuente, el método, los límites y un control: volumen más precio da el cambio total. La mayor diferencia fue de 6,5E-15 puntos porcentuales, un error de redondeo de la computadora.</p>
+<figure>
+<img src="../../assets/img/resources-volume-price/06-metodo.png" alt="Página 6: texto con fuente, método, cortes y límites, y tarjeta de control de la identidad" width="1600" height="926" loading="lazy">
+<figcaption>Página 6: método, límites y control de la identidad.</figcaption>
+</figure>
+</li>
+</ol>
+</section>
+
+<section class="seccion">
+<h2>Qué encontré</h2>
+<p>Entre 2010 y 2025, el peso de las tres ramas en el valor agregado casi no cambió: ganadería bajó 0,13 puntos porcentuales, hidrocarburos 0,09 y minería metalífera subió 0,04. Detrás de ese resultado hay dos movimientos opuestos. Ganadería e hidrocarburos produjeron más que el resto de la economía (efecto volumen de +0,47 y +0,50 puntos), pero sus precios subieron menos que el promedio (efecto precio de −0,60 y −0,59). La minería metalífera fue la excepción: ganó por precio (+0,20) y perdió por volumen (−0,16).</p>
+<p>Con promedios 2010-2012 contra 2023-2025, el signo de cada parte se mantiene. En ganadería, el precio fue el componente más grande del cambio en 14 de los 15 años. El análisis describe qué pasó, no por qué.</p>
+</section>
+
+<section class="seccion">
+<h2>Qué haría distinto hoy</h2>
+<ul class="puntos">
+<li>Sumaría variables externas para estudiar el efecto precio: hoy el análisis no tiene una explicación causal.</li>
+<li>Haría que el tablero final se pueda regenerar desde el código: lo retoqué a mano en Power BI Desktop y el generador ya no reproduce la versión final.</li>
+<li>Volvería a correr el cálculo cuando el INDEC revise 2024 y 2025, que hoy son datos provisorio y preliminar.</li>
+</ul>
+</section>
+
+<ul class="enlaces">
+<li><a href="https://github.com/didacus7771/Proyectos_by_Diego_Robledo/tree/main/argentina_resources_volume_price">Ver el código en GitHub</a></li>
+<li><a href="https://github.com/didacus7771/Proyectos_by_Diego_Robledo/blob/main/argentina_resources_volume_price/dashboard/P-Sectores.pdf">Tablero (PDF)</a></li>
+</ul>
+<p class="volver"><a href="../index.html">← Volver al inicio</a></p>
+</article>
+</main>
+<footer class="pie">
+<p>© 2026 Diego Robledo. Sitio estático, sin cookies ni analítica.</p>
+</footer>
+
+</body>
+</html>

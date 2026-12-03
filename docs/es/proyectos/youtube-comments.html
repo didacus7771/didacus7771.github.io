@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comentarios de YouTube en un CSV · Diego Robledo</title>
+<meta name="description" content="Aprender a usar la API de YouTube para extraer los comentarios de un video, guardarlos en un CSV y programar la extracción con Airflow.">
+<link rel="alternate" hreflang="es" href="https://didacus7771.github.io/es/proyectos/youtube-comments.html">
+<link rel="alternate" hreflang="en" href="https://didacus7771.github.io/projects/youtube-comments.html">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<header class="barra">
+<div class="barra-interior">
+<a class="marca" href="../index.html">Diego Robledo</a>
+<a class="idioma" href="../../projects/youtube-comments.html" hreflang="en" lang="en" aria-label="Ver esta página en inglés">English</a>
+</div>
+</header>
+<main id="contenido">
+<article class="relato">
+<p class="volver"><a href="../index.html">← Volver al inicio</a></p>
+<h1>Comentarios de YouTube en un CSV</h1>
+<dl class="ficha">
+<dt>Propósito</dt>
+<dd>Aprender a usar la API de YouTube para extraer los comentarios de un video, guardarlos en un CSV y programar la extracción con Airflow.</dd>
+<dt>Año</dt>
+<dd>2024</dd>
+<dt>Herramientas</dt>
+<dd>Python, pandas, YouTube Data API v3, Docker, Apache Airflow</dd>
+</dl>
+
+<section class="seccion">
+<h2>Qué hice</h2>
+<ol class="pasos">
+<li>
+<p>Activé la YouTube Data API v3 en la consola de Google Cloud y generé una clave de API.</p>
+<figure>
+<img src="../../assets/img/youtube-comments/01-youtube-data-api.png" alt="Biblioteca de APIs de Google Cloud con la tarjeta de YouTube Data API v3 señalada con una flecha" width="968" height="403" loading="lazy">
+<figcaption>La API elegida en la biblioteca de Google Cloud.</figcaption>
+</figure>
+</li>
+<li>
+<p>Escribí un script en Python que pide los comentarios de primer nivel de un video, de a 100 por página, y sigue el token de la página siguiente hasta el final. Lo empaqueté en una imagen de Docker.</p>
+<figure>
+<pre><code class="language-bash">&lt;usuario&gt;@&lt;equipo&gt;:~/projects/etl_yt$ docker build -t yt_etl .</code></pre>
+<figcaption>Construcción de la imagen yt_etl.<span class="nota">Transcripción de una captura; datos sensibles ocultos.</span></figcaption>
+</figure>
+</li>
+<li>
+<p>Corrí el ETL en un contenedor creado a partir de esa imagen.</p>
+<figure>
+<img src="../../assets/img/youtube-comments/03-contenedor.png" alt="Docker Desktop con el contenedor proyecto_etl, de la imagen yt_etl, en estado Running" width="1576" height="567" loading="lazy">
+<figcaption>El contenedor del ETL corriendo en Docker Desktop.</figcaption>
+</figure>
+</li>
+<li>
+<p>Programé un DAG de Airflow para correrlo una vez por día, con un reintento a los 5 minutos. En la revisión de 2026 encontré un error: el DAG le pasaba a Python la carpeta del proyecto en lugar del script y no revisaba el resultado, así que la tarea podía figurar como exitosa sin haber descargado nada. Hoy el DAG importa la función del script.</p>
+<figure>
+<img src="../../assets/img/youtube-comments/04-dag-ejecutado.png" alt="Vista de grafo de Airflow con la tarea ejecutar_script en estado success" width="1598" height="551" loading="lazy">
+<figcaption>La tarea en verde en Airflow (versión de 2024; ver el error en el texto).</figcaption>
+</figure>
+</li>
+</ol>
+</section>
+
+<section class="seccion">
+<h2>Qué encontré</h2>
+<p>El script generó un CSV con dos columnas: usuario y comentario. Son solo comentarios de primer nivel: las respuestas no se descargan. En 2024 el archivo guardaba el nombre de usuario de cada autor; la versión publicada hoy incluye una muestra de 200 comentarios sin usuarios.</p>
+</section>
+
+<section class="seccion">
+<h2>Qué haría distinto hoy</h2>
+<ul class="puntos">
+<li>Probaría que el DAG realmente produce el archivo, no solo que la tarea termina en verde.</li>
+<li>Haría una carga incremental en lugar de descargar todos los comentarios y sobrescribir el archivo en cada corrida.</li>
+<li>Controlaría la cuota de la API: cada página consume unidades, y un video con muchos comentarios puede agotar la cuota diaria.</li>
+</ul>
+</section>
+
+<ul class="enlaces">
+<li><a href="https://github.com/didacus7771/Proyectos_by_Diego_Robledo/tree/main/etl_yt">Ver el código en GitHub</a></li>
+</ul>
+<p class="volver"><a href="../index.html">← Volver al inicio</a></p>
+</article>
+</main>
+<footer class="pie">
+<p>© 2026 Diego Robledo. Sitio estático, sin cookies ni analítica.</p>
+</footer>
+
+</body>
+</html>

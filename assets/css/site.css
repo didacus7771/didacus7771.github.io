@@ -1,0 +1,144 @@
+/* Sitio de Diego Robledo. Sin fuentes remotas: pila de fuentes del sistema. */
+:root {
+  --fondo: #faf9f6;
+  --superficie: #ffffff;
+  --tinta: #1b1f24;
+  --tenue: #4b5563;
+  --acento: #0f5f73;
+  --borde: #dcdcd5;
+  --codigo-fondo: #1e2430;
+  --codigo-tinta: #e6e8eb;
+  --ancho: 60rem;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+a { color: var(--acento); text-underline-offset: 0.15em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5em; }
+h1 { font-size: clamp(2rem, 5vw, 2.75rem); letter-spacing: -0.01em; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.05rem; }
+
+.barra { border-bottom: 1px solid var(--borde); background: var(--superficie); }
+.barra-interior {
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.marca { font-weight: 700; color: var(--tinta); text-decoration: none; }
+.idioma {
+  border: 1px solid var(--acento);
+  border-radius: 999px;
+  padding: 0.15rem 0.8rem;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+main { max-width: var(--ancho); margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+
+.portada { padding: 1.5rem 0 1rem; }
+.rol { font-size: 1.25rem; font-weight: 600; color: var(--acento); margin: 0 0 0.5rem; }
+.frase { max-width: 44rem; color: var(--tenue); margin: 0 0 1.25rem; }
+.nav { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+
+.seccion { padding-top: 2.25rem; }
+.intro { color: var(--tenue); max-width: 46rem; }
+
+.destacados { display: grid; gap: 1.25rem; }
+.tarjeta {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+}
+.tarjeta h3 { font-size: 1.2rem; }
+.tarjeta dl { margin: 0 0 1rem; }
+.tarjeta dt, .ficha dt { font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--tenue); }
+.tarjeta dd, .ficha dd { margin: 0 0 0.75rem; }
+
+.enlaces { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+.relato .enlaces { margin-top: 2rem; }
+
+.tabla-envoltura { overflow-x: auto; }
+.tabla-etl { width: 100%; border-collapse: collapse; background: var(--superficie); border: 1px solid var(--borde); }
+.tabla-etl th, .tabla-etl td { text-align: left; vertical-align: top; padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--borde); }
+.tabla-etl th { font-size: 0.9rem; color: var(--tenue); }
+.tabla-etl code { font-family: var(--mono); font-size: 0.92rem; overflow-wrap: anywhere; }
+.tabla-etl ul { list-style: none; margin: 0; padding: 0; }
+
+.tableros { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.tableros li { background: var(--superficie); border: 1px solid var(--borde); border-radius: 0.75rem; overflow: hidden; }
+.tableros a { display: block; text-decoration: none; color: var(--tinta); }
+.tableros img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-bottom: 1px solid var(--borde); }
+.tableros span { display: block; padding: 0.75rem 1rem 0; font-weight: 600; }
+.tableros small { display: block; padding: 0.25rem 1rem 0.9rem; color: var(--acento); font-size: 0.9rem; }
+
+.puntos { padding-left: 1.25rem; max-width: 46rem; }
+.puntos li { margin-bottom: 0.6rem; }
+
+.herramientas { display: grid; gap: 1.5rem; }
+.etiquetas { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.etiquetas li { background: var(--superficie); border: 1px solid var(--borde); border-radius: 999px; padding: 0.2rem 0.75rem; font-size: 0.95rem; }
+
+.contacto { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+.boton {
+  font: inherit;
+  color: var(--superficie);
+  background: var(--acento);
+  border: 0;
+  border-radius: 0.5rem;
+  padding: 0.35rem 0.9rem;
+  cursor: pointer;
+}
+
+.volver { margin: 0 0 1rem; }
+.ficha { background: var(--superficie); border: 1px solid var(--borde); border-radius: 0.75rem; padding: 1rem 1.25rem 0.25rem; margin: 1rem 0 0; }
+.pasos { padding-left: 1.25rem; margin: 0; }
+.pasos > li { margin-bottom: 2rem; }
+.pasos p { max-width: 46rem; }
+figure { margin: 0.75rem 0 0; }
+figure img { border: 1px solid var(--borde); border-radius: 0.5rem; background: var(--superficie); }
+figcaption { color: var(--tenue); font-size: 0.95rem; margin-top: 0.4rem; }
+pre {
+  margin: 0;
+  background: var(--codigo-fondo);
+  color: var(--codigo-tinta);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.nota { display: block; font-size: 0.9rem; color: var(--tenue); font-style: italic; margin-top: 0.2rem; }
+
+.pie { border-top: 1px solid var(--borde); text-align: center; color: var(--tenue); font-size: 0.9rem; padding: 1.25rem 1rem; }
+
+.error404 { text-align: center; padding-top: 4rem; }
+
+@media (min-width: 48rem) {
+  .destacados { grid-template-columns: 1fr 1fr; }
+  .herramientas { grid-template-columns: 2fr 1fr; }
+}

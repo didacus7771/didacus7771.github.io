@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pronóstico del clima de Buenos Aires con Airflow · Diego Robledo</title>
+<meta name="description" content="Practicar un pipeline chico y completo: una API pública, una tabla limpia y una ejecución diaria con Apache Airflow.">
+<link rel="alternate" hreflang="es" href="https://didacus7771.github.io/es/proyectos/weather-airflow.html">
+<link rel="alternate" hreflang="en" href="https://didacus7771.github.io/projects/weather-airflow.html">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<header class="barra">
+<div class="barra-interior">
+<a class="marca" href="../index.html">Diego Robledo</a>
+<a class="idioma" href="../../projects/weather-airflow.html" hreflang="en" lang="en" aria-label="Ver esta página en inglés">English</a>
+</div>
+</header>
+<main id="contenido">
+<article class="relato">
+<p class="volver"><a href="../index.html">← Volver al inicio</a></p>
+<h1>Pronóstico del clima de Buenos Aires con Airflow</h1>
+<dl class="ficha">
+<dt>Propósito</dt>
+<dd>Practicar un pipeline chico y completo: una API pública, una tabla limpia y una ejecución diaria con Apache Airflow.</dd>
+<dt>Año</dt>
+<dd>2024</dd>
+<dt>Herramientas</dt>
+<dd>Python, pandas, Apache Airflow, OpenWeatherMap API, AWS EC2 (en 2024)</dd>
+</dl>
+
+<section class="seccion">
+<h2>Qué hice</h2>
+<ol class="pasos">
+<li>
+<p>Escribí un script en Python que pide a la API de OpenWeatherMap el pronóstico de Buenos Aires para los próximos 5 días, en pasos de 3 horas, y arma una tabla con la fecha y la temperatura en °C. Lo armé como un DAG de Airflow que guarda la tabla en un CSV.</p>
+<figure>
+<pre><code class="language-python">from airflow import DAG
+from airflow.operators import PythonOperator
+from datetime import datetime, timedelta
+import requests
+import json
+import pandas as pd
+from datetime import datetime, timedelta
+
+default_args = {
+    'owner': 'didacus',
+    'start_date': datetime(2024, 2, 27),
+    'retries': 1,
+    'retry_delay': timedelta(minutes=5),
+}
+
+def obtener_datos_temperatura(api_key, ciudad, fecha_inicio, dias):
+    fecha_inicio_str = fecha_inicio.strftime('%Y-%m-%d')
+    fecha_fin = fecha_inicio + timedelta(days=dias)
+    fecha_fin_str = fecha_fin.strftime('%Y-%m-%d')
+    api_url = f'http://api.openweathermap.org/data/2.5/forecast?q={ciudad}&amp;appid={api_key}&amp;start={fecha_inicio_str}&amp;end={fecha_fin_str}&amp;units=metric'
+    response = requests.get(api_url)
+    data = json.loads(response.text)
+    df = pd.DataFrame({
+        'Fecha': [registro['dt_txt'] for registro in data['list']],
+        'Temperatura (Celsius)': [registro['main']['temp'] for registro in data['list']],
+    })
+
+    return df
+
+def guardar_datos_en_csv(df, nombre_archivo):
+    df.to_csv(nombre_archivo, index=False)
+
+def ejecutar_script(**kwargs):
+    clave_api = '********'
+    ciudad_buenos_aires = 'Buenos Aires, AR'
+    fecha_inicio = datetime(2024, 2, 27)</code></pre>
+<figcaption>El DAG en el editor de la instancia (versión de 2024).<span class="nota">Transcripción de una captura; datos sensibles ocultos.</span></figcaption>
+</figure>
+</li>
+<li>
+<p>Para correr Airflow lancé una instancia EC2 de AWS con Ubuntu 22.04, de tipo t2.small.</p>
+<figure>
+<img src="../../assets/img/weather-airflow/02-ec2-instancia.png" alt="Consola de AWS con el resumen de la instancia EC2: Ubuntu 22.04, tipo t2.small y el botón Lanzar instancia" width="737" height="403" loading="lazy">
+<figcaption>Resumen de la instancia antes de lanzarla.</figcaption>
+</figure>
+</li>
+<li>
+<p>Instalé Airflow en la instancia y edité airflow.cfg para que lea los DAG desde la carpeta del proyecto.</p>
+<figure>
+<img src="../../assets/img/weather-airflow/03-airflow-cfg.png" alt="Archivo airflow.cfg en la terminal, con la línea dags_folder apuntando a la carpeta weather_dag" width="727" height="652" loading="lazy">
+<figcaption>airflow.cfg con dags_folder apuntando a la carpeta weather_dag.</figcaption>
+</figure>
+</li>
+<li>
+<p>El DAG apareció en la interfaz de Airflow, programado una vez por día y con un reintento a los 5 minutos si falla.</p>
+<figure>
+<img src="../../assets/img/weather-airflow/04-lista-dags.png" alt="Lista de DAG de Airflow con mi_dag, programado cada 1 día, junto a los DAG de ejemplo" width="817" height="258" loading="lazy">
+<figcaption>mi_dag en la lista de Airflow, con frecuencia diaria.</figcaption>
+</figure>
+</li>
+<li>
+<p>La tarea ejecutar_script terminó con éxito.</p>
+<figure>
+<img src="../../assets/img/weather-airflow/05-dag-ejecutado.png" alt="Vista de grafo de Airflow con la tarea ejecutar_script en estado success" width="840" height="365" loading="lazy">
+<figcaption>Una ejecución del DAG en Airflow.</figcaption>
+</figure>
+</li>
+</ol>
+</section>
+
+<section class="seccion">
+<h2>Qué encontré</h2>
+<p>El DAG corrió en Airflow sobre la instancia EC2 y generó el CSV: cada descarga trae 40 filas, 5 días en pasos de 3 horas. En la revisión de 2026, el código publicado pasó a agregar las filas nuevas al CSV sin duplicar fechas, en lugar de sobrescribirlo, y ya no usa AWS. En esa revisión no se volvió a ejecutar la llamada real a la API ni el DAG dentro de Airflow.</p>
+</section>
+
+<section class="seccion">
+<h2>Qué haría distinto hoy</h2>
+<ul class="puntos">
+<li>Guardaría temperaturas observadas, no solo pronósticos, y el historial de cómo cambia cada pronóstico.</li>
+<li>Guardaría los datos en una base o en almacenamiento de objetos, no en un CSV junto al script. En 2024 el código tenía una función para subir el archivo a S3, pero estaba vacía: nunca subió datos.</li>
+<li>Conservaría la humedad y el viento, no solo la temperatura.</li>
+</ul>
+</section>
+
+<ul class="enlaces">
+<li><a href="https://github.com/didacus7771/Proyectos_by_Diego_Robledo/tree/main/weather_airflow">Ver el código en GitHub</a></li>
+</ul>
+<p class="volver"><a href="../index.html">← Volver al inicio</a></p>
+</article>
+</main>
+<footer class="pie">
+<p>© 2026 Diego Robledo. Sitio estático, sin cookies ni analítica.</p>
+</footer>
+
+</body>
+</html>

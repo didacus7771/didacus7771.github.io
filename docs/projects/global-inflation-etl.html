@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global inflation: from a CSV to Snowflake · Diego Robledo</title>
+<meta name="description" content="Test how PostgreSQL, Docker, Airbyte and Snowflake work together with an inflation dataset of 196 countries.">
+<link rel="alternate" hreflang="en" href="https://didacus7771.github.io/projects/global-inflation-etl.html">
+<link rel="alternate" hreflang="es" href="https://didacus7771.github.io/es/proyectos/global-inflation-etl.html">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<header class="barra">
+<div class="barra-interior">
+<a class="marca" href="../index.html">Diego Robledo</a>
+<a class="idioma" href="../es/proyectos/global-inflation-etl.html" hreflang="es" lang="es" aria-label="Ver esta página en español">Español</a>
+</div>
+</header>
+<main id="contenido">
+<article class="relato">
+<p class="volver"><a href="../index.html">← Back to home</a></p>
+<h1>Global inflation: from a CSV to Snowflake</h1>
+<dl class="ficha">
+<dt>Purpose</dt>
+<dd>Test how PostgreSQL, Docker, Airbyte and Snowflake work together with an inflation dataset of 196 countries.</dd>
+<dt>Year</dt>
+<dd>2024</dd>
+<dt>Stack</dt>
+<dd>Python, pandas, Docker, PostgreSQL, Airbyte, Snowflake</dd>
+</dl>
+
+<section class="seccion">
+<h2>What I did</h2>
+<ol class="pasos">
+<li>
+<p>I started from a Kaggle CSV with the annual inflation of 196 countries: 47 columns, one per year from 1980. I counted the nulls per year and saw that most are before 2000, so I worked from that year on.</p>
+<figure>
+<img src="../assets/img/global-inflation-etl/02-nulos-por-anio.png" alt="Notebook with the count of null values per year, from 1980 to 2024" width="637" height="727" loading="lazy">
+<figcaption>Nulls per year: many before 2000, few after.</figcaption>
+</figure>
+</li>
+<li>
+<p>I moved the years into a single column with melt(): one row per country and year, from 2000 to 2022.</p>
+<figure>
+<img src="../assets/img/global-inflation-etl/03-melt.png" alt="Notebook with the melt code and the resulting table with country, indicator, year and inflation" width="1600" height="786" loading="lazy">
+<figcaption>Long format: country, indicator, year and inflation.</figcaption>
+</figure>
+</li>
+<li>
+<p>I split the countries by continent with hand-written lists and added a Continent column. Africa, for example, ended up with 1,081 rows.</p>
+<figure>
+<img src="../assets/img/global-inflation-etl/04-africa.png" alt="Table of African countries with indicator, year and inflation" width="700" height="402" loading="lazy">
+<figcaption>The Africa subset.</figcaption>
+</figure>
+</li>
+<li>
+<p>I started PostgreSQL in Docker with Docker Compose and loaded the CSV files by hand with \COPY, into two databases: one with the global table and one with a table per continent.</p>
+<figure>
+<img src="../assets/img/global-inflation-etl/05-tabla-postgres.png" alt="CREATE TABLE infl_global statement in psql, with the columns Id, Country, Indicator, Year, Inflation and Continent" width="607" height="180" loading="lazy">
+<figcaption>The target table in PostgreSQL.</figcaption>
+</figure>
+</li>
+<li>
+<p>I prepared a Snowflake trial account with the setup script that Airbyte provides, adapted to create my own role, warehouse, database and schema.</p>
+<figure>
+<pre><code class="language-sql">-- set variables (these need to be uppercase)
+set airbyte_role = 'ADMIN';
+set airbyte_username = 'DIDACUS';
+set airbyte_warehouse = 'INFLATION';
+set airbyte_database = 'INFLATION';
+set airbyte_schema = 'INFLATION_GLOBAL';
+set airbyte_schema = 'INFLATION_CONTINENT';
+
+-- set user password
+set airbyte_password ='********';
+
+begin;</code></pre>
+<figcaption>Start of the setup script in Snowflake.<span class="nota">Transcribed from a screenshot; sensitive data hidden.</span></figcaption>
+</figure>
+</li>
+<li>
+<p>With Airbyte running on my computer, I connected PostgreSQL as the source and Snowflake as the destination, and synced the five continent tables by hand.</p>
+<figure>
+<img src="../assets/img/global-inflation-etl/07-airbyte-sync.png" alt="Airbyte connection from PostgreSQL to Snowflake with five streams, one per continent, in On time state" width="717" height="366" loading="lazy">
+<figcaption>Airbyte with the five synced streams.</figcaption>
+</figure>
+</li>
+<li>
+<p>In Snowflake I checked that the five tables arrived.</p>
+<figure>
+<img src="../assets/img/global-inflation-etl/08-snowflake-tablas.png" alt="Snowflake with the INFLATION_CONTINENT schema and its five tables" width="702" height="316" loading="lazy">
+<figcaption>The five continent tables in Snowflake.</figcaption>
+</figure>
+</li>
+</ol>
+</section>
+
+<section class="seccion">
+<h2>What I found</h2>
+<p>The four tools worked together: the clean data went from pandas to PostgreSQL and from there to Snowflake. The combined CSV has 4,255 rows. Loading into PostgreSQL and syncing to Snowflake were manual: they cannot be reproduced from code.</p>
+</section>
+
+<section class="seccion">
+<h2>What I would do differently today</h2>
+<ul class="puntos">
+<li>Review the country lists: 16 of the 196 countries were left out because their names did not match any list.</li>
+<li>Keep each country in a single continent: Armenia, Azerbaijan, Cyprus, Georgia and Kazakhstan appear twice.</li>
+<li>Automate the load and the sync, which I did by hand.</li>
+</ul>
+</section>
+
+<ul class="enlaces">
+<li><a href="https://github.com/didacus7771/Proyectos_by_Diego_Robledo/tree/main/inflation_rate_project">See the code on GitHub</a></li>
+</ul>
+<p class="volver"><a href="../index.html">← Back to home</a></p>
+</article>
+</main>
+<footer class="pie">
+<p>© 2026 Diego Robledo. Static site, no cookies or analytics.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,326 @@
+{
+  "sitio": {
+    "url_base": "https://didacus7771.github.io/",
+    "nombre": "Diego Robledo",
+    "linkedin": "https://www.linkedin.com/in/diego-robledo-00829026b",
+    "github": "https://github.com/didacus7771",
+    "repo": "https://github.com/didacus7771/Proyectos_by_Diego_Robledo",
+    "email_cifrado": [
+      112,
+      114,
+      102,
+      49,
+      111,
+      108,
+      100,
+      112,
+      106,
+      67,
+      58,
+      52,
+      114,
+      106,
+      104,
+      108,
+      103,
+      104,
+      111,
+      101,
+      114,
+      117
+    ]
+  },
+  "ui": {
+    "idioma_otro": {
+      "es": "English",
+      "en": "Español"
+    },
+    "idioma_otro_aria": {
+      "es": "Ver esta página en inglés",
+      "en": "Ver esta página en español"
+    },
+    "nav_aria": {
+      "es": "Secciones",
+      "en": "Sections"
+    },
+    "nav_proyectos": {
+      "es": "Proyectos",
+      "en": "Projects"
+    },
+    "nav_dashboards": {
+      "es": "Tableros",
+      "en": "Dashboards"
+    },
+    "nav_como": {
+      "es": "Cómo trabajo",
+      "en": "How I work"
+    },
+    "nav_sobre": {
+      "es": "Sobre mí",
+      "en": "About"
+    },
+    "nav_contacto": {
+      "es": "Contacto",
+      "en": "Contact"
+    },
+    "pregunta": {
+      "es": "Pregunta",
+      "en": "Question"
+    },
+    "proposito": {
+      "es": "Propósito",
+      "en": "Purpose"
+    },
+    "resultado": {
+      "es": "Resultado",
+      "en": "Result"
+    },
+    "anio": {
+      "es": "Año",
+      "en": "Year"
+    },
+    "stack": {
+      "es": "Herramientas",
+      "en": "Stack"
+    },
+    "leer_relato": {
+      "es": "Leer el relato",
+      "en": "Read the story"
+    },
+    "codigo": {
+      "es": "Código",
+      "en": "Code"
+    },
+    "tablero_pdf": {
+      "es": "Tablero (PDF)",
+      "en": "Dashboard (PDF)"
+    },
+    "relato": {
+      "es": "Relato",
+      "en": "Story"
+    },
+    "carpeta": {
+      "es": "Carpeta",
+      "en": "Folder"
+    },
+    "que_hace": {
+      "es": "Qué hace",
+      "en": "What it does"
+    },
+    "enlaces": {
+      "es": "Enlaces",
+      "en": "Links"
+    },
+    "abrir_tableau": {
+      "es": "Abrir en Tableau Public",
+      "en": "Open in Tableau Public"
+    },
+    "miniatura": {
+      "es": "Miniatura del tablero",
+      "en": "Dashboard thumbnail"
+    },
+    "que_hice": {
+      "es": "Qué hice",
+      "en": "What I did"
+    },
+    "que_encontre": {
+      "es": "Qué encontré",
+      "en": "What I found"
+    },
+    "distinto": {
+      "es": "Qué haría distinto hoy",
+      "en": "What I would do differently today"
+    },
+    "ver_codigo": {
+      "es": "Ver el código en GitHub",
+      "en": "See the code on GitHub"
+    },
+    "volver": {
+      "es": "← Volver al inicio",
+      "en": "← Back to home"
+    },
+    "nota_transcripcion": {
+      "es": "Transcripción de una captura; datos sensibles ocultos.",
+      "en": "Transcribed from a screenshot; sensitive data hidden."
+    },
+    "mostrar_correo": {
+      "es": "Mostrar correo",
+      "en": "Show email"
+    },
+    "pie_sitio": {
+      "es": "© 2026 Diego Robledo. Sitio estático, sin cookies ni analítica.",
+      "en": "© 2026 Diego Robledo. Static site, no cookies or analytics."
+    }
+  },
+  "inicio": {
+    "titulo_pagina": {
+      "es": "Diego Robledo · Analista de datos",
+      "en": "Diego Robledo · Data Analyst"
+    },
+    "descripcion": {
+      "es": "Portafolio de Diego Robledo, analista de datos: proyectos de punta a punta con datos públicos de Argentina, pipelines ETL y tableros.",
+      "en": "Portfolio of Diego Robledo, data analyst: end-to-end projects on public Argentine data, ETL pipelines and dashboards."
+    },
+    "rol": {
+      "es": "Analista de datos",
+      "en": "Data Analyst"
+    },
+    "frase": {
+      "es": "Analista de datos en Argentina (remoto, UTC-3): evaluador de modelos de IA en Outlier, estudiante de Ciencias de Datos y cinco años como profesor de matemática.",
+      "en": "Data analyst in Argentina (remote, UTC-3): AI model evaluator at Outlier, Data Science student and five years as a mathematics teacher."
+    },
+    "destacados_titulo": {
+      "es": "Proyectos destacados",
+      "en": "Featured projects"
+    },
+    "destacados_intro": {
+      "es": "Proyectos de análisis de datos de punta a punta con datos públicos de Argentina: ingesta y limpieza, modelo en SQL, análisis, tablero de Power BI y una recomendación en lenguaje simple.",
+      "en": "End-to-end data analysis projects built on public Argentine data: ingestion and cleaning, SQL modelling, analysis, a Power BI dashboard and a recommendation written in plain language."
+    },
+    "etl_titulo": {
+      "es": "Proyectos ETL de 2024 (práctica)",
+      "en": "2024 ETL projects (practice)"
+    },
+    "etl_intro": {
+      "es": "Pipelines de práctica centrados en las herramientas (APIs, Airflow, Docker, Airbyte, Snowflake). No incluyen una pregunta de negocio ni un tablero.",
+      "en": "Practice pipelines focused on tooling (APIs, Airflow, Docker, Airbyte, Snowflake). They do not include a business question or a dashboard."
+    },
+    "dashboards_titulo": {
+      "es": "Tableros de Tableau Public",
+      "en": "Tableau Public dashboards"
+    },
+    "dashboards_intro": {
+      "es": "Visualizaciones interactivas publicadas en Tableau Public.",
+      "en": "Interactive visualizations published on Tableau Public."
+    },
+    "como_titulo": {
+      "es": "Cómo trabajo",
+      "en": "How I work"
+    },
+    "como_intro": {
+      "es": "En los proyectos destacados:",
+      "en": "In the featured projects:"
+    },
+    "como_puntos": [
+      {
+        "es": "<strong>Primero la pregunta.</strong> Cada proyecto define la pregunta de negocio, la decisión que habilita y la métrica antes de tocar los datos.",
+        "en": "<strong>Question first.</strong> Each project defines the business question, the decision it supports and the metric before touching the data."
+      },
+      {
+        "es": "<strong>Definiciones fijadas de antemano.</strong> Los períodos, los regímenes y las configuraciones de los modelos se fijan antes de mirar los resultados, para que no se puedan ajustar a una historia.",
+        "en": "<strong>Definitions fixed in advance.</strong> Periods, regimes and model configurations are set before looking at the results, so they cannot be tuned to fit a story."
+      },
+      {
+        "es": "<strong>Cada número tiene una fuente.</strong> Las cifras del README y del tablero se controlan contra los archivos de datos, y el pipeline reproduce los mismos archivos en un entorno limpio.",
+        "en": "<strong>Every number has a source.</strong> Figures in the README and the dashboard are checked against the data files, and the pipeline reproduces the same files in a clean environment."
+      },
+      {
+        "es": "<strong>Límites declarados.</strong> Cada README dice lo que el análisis no muestra. No hay afirmaciones causales sin datos que las respalden.",
+        "en": "<strong>Limits stated.</strong> Each README says what the analysis does not show. No causal claims without data that supports them."
+      }
+    ],
+    "herramientas_titulo": {
+      "es": "Herramientas",
+      "en": "Tools"
+    },
+    "herr_publicados_titulo": {
+      "es": "En mis proyectos publicados",
+      "en": "In my published projects"
+    },
+    "herr_publicados": [
+      "Python (pandas, NumPy, Matplotlib, statsmodels, scikit-learn)",
+      "SQL · PostgreSQL",
+      "Docker",
+      "Power BI",
+      "Tableau Public",
+      "MLflow",
+      "Apache Airflow",
+      "Airbyte",
+      "Snowflake",
+      "Jupyter",
+      "Git · GitHub",
+      "APIs REST (OpenWeatherMap, YouTube Data API v3)"
+    ],
+    "herr_laboral_titulo": {
+      "es": "Experiencia laboral (Data Zeniths)",
+      "en": "Work experience (Data Zeniths)"
+    },
+    "herr_laboral": [
+      "AWS EC2",
+      "AWS S3",
+      "AWS RDS",
+      "SQL Server"
+    ],
+    "sobre_titulo": {
+      "es": "Sobre mí",
+      "en": "About me"
+    },
+    "sobre_parrafos": [
+      {
+        "es": "Vivo en Argentina y trabajo en remoto (UTC-3). Hoy soy evaluador de modelos de IA en Outlier y curso el 3.er año de la Licenciatura en Ciencias de Datos en la UCASAL.",
+        "en": "I live in Argentina and work remotely (UTC-3). I currently work as an AI model evaluator at Outlier and I am in the 3rd year of a Bachelor's degree in Data Science at UCASAL."
+      },
+      {
+        "es": "Antes de los datos fui cinco años profesor de matemática, y se nota en cómo explico los resultados.",
+        "en": "Before data, I spent five years as a mathematics teacher, and it shows in how I explain results."
+      }
+    ],
+    "contacto_titulo": {
+      "es": "Contacto",
+      "en": "Contact"
+    },
+    "contacto_frase": {
+      "es": "Busco un puesto de analista de datos, remoto y estable.",
+      "en": "I am looking for a remote, stable data analyst position."
+    }
+  },
+  "tableau": [
+    {
+      "titulo": {
+        "es": "Rendimiento de Nvidia, AMD e Intel en 2024",
+        "en": "Nvidia, AMD and Intel performance in 2024"
+      },
+      "url": "https://public.tableau.com/app/profile/diego.robledo/viz/RendimientodeEmpresasTecnologicas/Dashboard2",
+      "imagen": "tableau/nvidia-amd-intel-2024.png"
+    },
+    {
+      "titulo": {
+        "es": "Población mundial 2000-2023",
+        "en": "World Population 2000-2023"
+      },
+      "url": "https://public.tableau.com/app/profile/diego.robledo/viz/Mapamundial/Dashboard1",
+      "imagen": "tableau/world-population.png"
+    },
+    {
+      "titulo": {
+        "es": "Natalidad cada 1000 habitantes",
+        "en": "Birth Rate (per 1,000 inhabitants)"
+      },
+      "url": "https://public.tableau.com/app/profile/diego.robledo/viz/birth_rate_17369511550130/Dashboard1",
+      "imagen": "tableau/birth-rate.png"
+    },
+    {
+      "titulo": {
+        "es": "Inflación global 2000-2022",
+        "en": "Global Inflation 2000-2022"
+      },
+      "url": "https://public.tableau.com/app/profile/diego.robledo/viz/Libro1_17160815376150/Dashboard3",
+      "imagen": "tableau/global-inflation.png"
+    },
+    {
+      "titulo": {
+        "es": "Top 20 de videos de YouTube",
+        "en": "Top 20 YouTube videos"
+      },
+      "url": "https://public.tableau.com/app/profile/diego.robledo/viz/top_videos/Dashboard1",
+      "imagen": "tableau/top20-youtube.png"
+    }
+  ],
+  "error404": {
+    "titulo": "Página no encontrada · Page not found",
+    "texto_es": "La página que buscás no existe.",
+    "texto_en": "The page you are looking for does not exist.",
+    "ir_es": "Ir al inicio en español",
+    "ir_en": "Go to the home page in English"
+  }
+}

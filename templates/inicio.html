@@ -1,0 +1,86 @@
+<section class="portada">
+<h1>Diego Robledo</h1>
+<p class="rol">$rol</p>
+<p class="frase">$frase</p>
+<nav aria-label="$nav_aria">
+<ul class="nav">
+<li><a href="#proyectos">$nav_proyectos</a></li>
+<li><a href="#dashboards">$nav_dashboards</a></li>
+<li><a href="#como-trabajo">$nav_como</a></li>
+<li><a href="#sobre-mi">$nav_sobre</a></li>
+<li><a href="#contacto">$nav_contacto</a></li>
+</ul>
+</nav>
+</section>
+
+<section id="proyectos" class="seccion">
+<h2>$destacados_titulo</h2>
+<p class="intro">$destacados_intro</p>
+<div class="destacados">
+$destacados
+</div>
+</section>
+
+<section id="etl" class="seccion">
+<h2>$etl_titulo</h2>
+<p class="intro">$etl_intro</p>
+<div class="tabla-envoltura">
+<table class="tabla-etl">
+<thead>
+<tr><th scope="col">$col_carpeta</th><th scope="col">$col_que_hace</th><th scope="col">$col_enlaces</th></tr>
+</thead>
+<tbody>
+$filas_etl
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="dashboards" class="seccion">
+<h2>$dashboards_titulo</h2>
+<p class="intro">$dashboards_intro</p>
+<ul class="tableros">
+$tableros
+</ul>
+</section>
+
+<section id="como-trabajo" class="seccion">
+<h2>$como_titulo</h2>
+<p class="intro">$como_intro</p>
+<ul class="puntos">
+$como_puntos
+</ul>
+</section>
+
+<section id="herramientas" class="seccion">
+<h2>$herramientas_titulo</h2>
+<div class="herramientas">
+<div>
+<h3>$herr_publicados_titulo</h3>
+<ul class="etiquetas">
+$herr_publicados
+</ul>
+</div>
+<div>
+<h3>$herr_laboral_titulo</h3>
+<ul class="etiquetas">
+$herr_laboral
+</ul>
+</div>
+</div>
+</section>
+
+<section id="sobre-mi" class="seccion">
+<h2>$sobre_titulo</h2>
+$sobre_parrafos
+</section>
+
+<section id="contacto" class="seccion">
+<h2>$contacto_titulo</h2>
+<p>$contacto_frase</p>
+<ul class="contacto">
+<li><a href="$linkedin">LinkedIn</a></li>
+<li><a href="$github">GitHub</a></li>
+<li><button type="button" id="ver-correo" class="boton" data-c="$email_cifrado" hidden>$mostrar_correo</button><span id="correo"></span></li>
+</ul>
+</section>

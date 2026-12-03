@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Superficie forestal: de un CSV a Snowflake · Diego Robledo</title>
+<meta name="description" content="Repetir el pipeline del proyecto de inflación con otros datos: la superficie forestal de cada país.">
+<link rel="alternate" hreflang="es" href="https://didacus7771.github.io/es/proyectos/forest-area-etl.html">
+<link rel="alternate" hreflang="en" href="https://didacus7771.github.io/projects/forest-area-etl.html">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<header class="barra">
+<div class="barra-interior">
+<a class="marca" href="../index.html">Diego Robledo</a>
+<a class="idioma" href="../../projects/forest-area-etl.html" hreflang="en" lang="en" aria-label="Ver esta página en inglés">English</a>
+</div>
+</header>
+<main id="contenido">
+<article class="relato">
+<p class="volver"><a href="../index.html">← Volver al inicio</a></p>
+<h1>Superficie forestal: de un CSV a Snowflake</h1>
+<dl class="ficha">
+<dt>Propósito</dt>
+<dd>Repetir el pipeline del proyecto de inflación con otros datos: la superficie forestal de cada país.</dd>
+<dt>Año</dt>
+<dd>2024</dd>
+<dt>Herramientas</dt>
+<dd>Python, pandas, Docker, PostgreSQL, Airbyte, Snowflake</dd>
+</dl>
+
+<section class="seccion">
+<h2>Qué hice</h2>
+<ol class="pasos">
+<li>
+<p>Partí de un CSV de Our World in Data con la superficie forestal en km²: 7.846 filas y 4 columnas, de 1990 a 2020. Los nulos estaban en la columna Code y eran filas de continentes y regiones, que no tienen código de país, así que no los imputé.</p>
+<figure>
+<img src="../../assets/img/forest-area-etl/02-nulos-agregados.png" alt="Notebook con las filas que tienen Code nulo: África, Europa Occidental y otras regiones" width="882" height="641" loading="lazy">
+<figcaption>Las filas sin código son agregados regionales.</figcaption>
+</figure>
+</li>
+<li>
+<p>Fijé el plan: quedarme con los años 2000 a 2020, separar los países por continente, agregar una columna de continente y unir todo en una tabla.</p>
+<figure>
+<img src="../../assets/img/forest-area-etl/03-plan.png" alt="Lista de objetivos en el notebook: tomar datos de 2000 a 2020, separar por continente, agregar la columna de continente y unir" width="826" height="226" loading="lazy">
+<figcaption>El plan de transformación.</figcaption>
+</figure>
+</li>
+<li>
+<p>Levanté PostgreSQL en Docker con Docker Compose.</p>
+<figure>
+<pre><code class="language-bash">PS C:\Users\&lt;usuario&gt;\Documents\forestation_proyect&gt; docker compose -f postgres_docker.yml up -d</code></pre>
+<figcaption>Comando para levantar PostgreSQL (terminal de PowerShell).<span class="nota">Transcripción de una captura; datos sensibles ocultos.</span></figcaption>
+</figure>
+</li>
+<li>
+<p>Cargué la tabla combinada en PostgreSQL con \COPY: 4.269 filas.</p>
+<figure>
+<img src="../../assets/img/forest-area-etl/05-copy-postgres.png" alt="Comando COPY en psql con la respuesta COPY 4269" width="607" height="61" loading="lazy">
+<figcaption>Carga del CSV en PostgreSQL.</figcaption>
+</figure>
+</li>
+<li>
+<p>Configuré Snowflake como destino en Airbyte.</p>
+<figure>
+<img src="../../assets/img/forest-area-etl/06-airbyte-destino.png" alt="Formulario de destino de Airbyte con rol, warehouse, base de datos, esquema y usuario; el host está tapado con un rectángulo negro" width="706" height="822" loading="lazy">
+<figcaption>Destino Snowflake en Airbyte (el host está tapado).</figcaption>
+</figure>
+</li>
+<li>
+<p>Sincronicé a mano la conexión de PostgreSQL a Snowflake.</p>
+<figure>
+<img src="../../assets/img/forest-area-etl/07-airbyte-sync.png" alt="Conexión de Airbyte de Postgres a Snowflake con el stream fores_global en estado On time" width="1600" height="539" loading="lazy">
+<figcaption>La conexión sincronizada.</figcaption>
+</figure>
+</li>
+<li>
+<p>Los datos llegaron a Snowflake con la columna de continente.</p>
+<figure>
+<img src="../../assets/img/forest-area-etl/08-snowflake-tabla.png" alt="Vista previa de la tabla AIRBYTE_FORES_GLOBAL en Snowflake con las columnas de código, año, entidad, continente y superficie" width="1575" height="907" loading="lazy">
+<figcaption>La tabla en Snowflake.</figcaption>
+</figure>
+</li>
+</ol>
+</section>
+
+<section class="seccion">
+<h2>Qué encontré</h2>
+<p>El mismo pipeline funcionó con otros datos: la tabla combinada, de 4.269 filas, llegó a Snowflake. Como en el proyecto de inflación, la carga y la sincronización fueron manuales.</p>
+</section>
+
+<section class="seccion">
+<h2>Qué haría distinto hoy</h2>
+<ul class="puntos">
+<li>Revisaría las listas de países: 25 países y territorios con código quedaron afuera porque su nombre no coincidía (por ejemplo, Chequia o Cabo Verde).</li>
+<li>Evitaría que un país quede en dos continentes: Armenia, Azerbaiyán, Chipre, Georgia y Kazajistán aparecen dos veces.</li>
+<li>Automatizaría la carga y la sincronización, que hice a mano.</li>
+</ul>
+</section>
+
+<ul class="enlaces">
+<li><a href="https://github.com/didacus7771/Proyectos_by_Diego_Robledo/tree/main/forest_area_etl">Ver el código en GitHub</a></li>
+</ul>
+<p class="volver"><a href="../index.html">← Volver al inicio</a></p>
+</article>
+</main>
+<footer class="pie">
+<p>© 2026 Diego Robledo. Sitio estático, sin cookies ni analítica.</p>
+</footer>
+
+</body>
+</html>

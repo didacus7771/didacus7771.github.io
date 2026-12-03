@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube comments to a CSV · Diego Robledo</title>
+<meta name="description" content="Learn to use the YouTube API to extract the comments of a video, save them to a CSV and schedule the extraction with Airflow.">
+<link rel="alternate" hreflang="en" href="https://didacus7771.github.io/projects/youtube-comments.html">
+<link rel="alternate" hreflang="es" href="https://didacus7771.github.io/es/proyectos/youtube-comments.html">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<header class="barra">
+<div class="barra-interior">
+<a class="marca" href="../index.html">Diego Robledo</a>
+<a class="idioma" href="../es/proyectos/youtube-comments.html" hreflang="es" lang="es" aria-label="Ver esta página en español">Español</a>
+</div>
+</header>
+<main id="contenido">
+<article class="relato">
+<p class="volver"><a href="../index.html">← Back to home</a></p>
+<h1>YouTube comments to a CSV</h1>
+<dl class="ficha">
+<dt>Purpose</dt>
+<dd>Learn to use the YouTube API to extract the comments of a video, save them to a CSV and schedule the extraction with Airflow.</dd>
+<dt>Year</dt>
+<dd>2024</dd>
+<dt>Stack</dt>
+<dd>Python, pandas, YouTube Data API v3, Docker, Apache Airflow</dd>
+</dl>
+
+<section class="seccion">
+<h2>What I did</h2>
+<ol class="pasos">
+<li>
+<p>I enabled the YouTube Data API v3 in the Google Cloud console and created an API key.</p>
+<figure>
+<img src="../assets/img/youtube-comments/01-youtube-data-api.png" alt="Google Cloud API library with the YouTube Data API v3 card marked with an arrow" width="968" height="403" loading="lazy">
+<figcaption>The chosen API in the Google Cloud library.</figcaption>
+</figure>
+</li>
+<li>
+<p>I wrote a Python script that requests the top-level comments of a video, 100 per page, and follows the next-page token to the end. I packaged it in a Docker image.</p>
+<figure>
+<pre><code class="language-bash">&lt;usuario&gt;@&lt;equipo&gt;:~/projects/etl_yt$ docker build -t yt_etl .</code></pre>
+<figcaption>Building the yt_etl image.<span class="nota">Transcribed from a screenshot; sensitive data hidden.</span></figcaption>
+</figure>
+</li>
+<li>
+<p>I ran the ETL in a container created from that image.</p>
+<figure>
+<img src="../assets/img/youtube-comments/03-contenedor.png" alt="Docker Desktop with the proyecto_etl container, from the yt_etl image, in Running state" width="1576" height="567" loading="lazy">
+<figcaption>The ETL container running in Docker Desktop.</figcaption>
+</figure>
+</li>
+<li>
+<p>I scheduled an Airflow DAG to run it once a day, with one retry after 5 minutes. In the 2026 review I found a bug: the DAG passed the project folder to Python instead of the script and did not check the result, so the task could show as successful without having downloaded anything. Today the DAG imports the function from the script.</p>
+<figure>
+<img src="../assets/img/youtube-comments/04-dag-ejecutado.png" alt="Airflow graph view with the ejecutar_script task in success state" width="1598" height="551" loading="lazy">
+<figcaption>The task in green in Airflow (2024 version; see the bug in the text).</figcaption>
+</figure>
+</li>
+</ol>
+</section>
+
+<section class="seccion">
+<h2>What I found</h2>
+<p>The script produced a CSV with two columns: user and comment. They are top-level comments only: replies are not downloaded. In 2024 the file kept each author's user name; the version published today includes a sample of 200 comments without user names.</p>
+</section>
+
+<section class="seccion">
+<h2>What I would do differently today</h2>
+<ul class="puntos">
+<li>Test that the DAG actually produces the file, not just that the task ends in green.</li>
+<li>Use an incremental load instead of downloading every comment and overwriting the file on each run.</li>
+<li>Keep track of the API quota: each page costs quota units, and a video with many comments can use up the daily quota.</li>
+</ul>
+</section>
+
+<ul class="enlaces">
+<li><a href="https://github.com/didacus7771/Proyectos_by_Diego_Robledo/tree/main/etl_yt">See the code on GitHub</a></li>
+</ul>
+<p class="volver"><a href="../index.html">← Back to home</a></p>
+</article>
+</main>
+<footer class="pie">
+<p>© 2026 Diego Robledo. Static site, no cookies or analytics.</p>
+</footer>
+
+</body>
+</html>

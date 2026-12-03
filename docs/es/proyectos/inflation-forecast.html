@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pronóstico de inflación mensual en Argentina · Diego Robledo</title>
+<meta name="description" content="Usando solo la historia de la inflación mensual argentina (IPC del INDEC), ¿con cuánta anticipación y con qué error se puede pronosticar mejor que con un método ingenuo, y en qué regímenes de inflación falla el pronóstico?">
+<link rel="alternate" hreflang="es" href="https://didacus7771.github.io/es/proyectos/inflation-forecast.html">
+<link rel="alternate" hreflang="en" href="https://didacus7771.github.io/projects/inflation-forecast.html">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<header class="barra">
+<div class="barra-interior">
+<a class="marca" href="../index.html">Diego Robledo</a>
+<a class="idioma" href="../../projects/inflation-forecast.html" hreflang="en" lang="en" aria-label="Ver esta página en inglés">English</a>
+</div>
+</header>
+<main id="contenido">
+<article class="relato">
+<p class="volver"><a href="../index.html">← Volver al inicio</a></p>
+<h1>Pronóstico de inflación mensual en Argentina</h1>
+<dl class="ficha">
+<dt>Pregunta</dt>
+<dd>Usando solo la historia de la inflación mensual argentina (IPC del INDEC), ¿con cuánta anticipación y con qué error se puede pronosticar mejor que con un método ingenuo, y en qué regímenes de inflación falla el pronóstico?</dd>
+<dt>Año</dt>
+<dd>2026</dd>
+<dt>Herramientas</dt>
+<dd>Python, statsmodels, scikit-learn, MLflow, PostgreSQL en Docker, Power BI</dd>
+</dl>
+
+<section class="seccion">
+<h2>Qué hice</h2>
+<ol class="pasos">
+<li>
+<p>Tomé la serie del IPC del INDEC, de diciembre de 2016 a septiembre de 2026, y comparé nueve métodos de pronóstico a 1, 3 y 6 meses contra el pronóstico ingenuo, que repite el último valor observado. Validé con origen móvil: en cada fecha, cada modelo se ajusta solo con los datos disponibles hasta ese momento.</p>
+<figure>
+<img src="../../assets/img/inflation-forecast/01-resultado.png" alt="Página 1: tarjetas con el error medio del pronóstico ingenuo a 1, 3 y 6 meses, y barras con la diferencia de error de cada modelo contra el ingenuo" width="1367" height="715" loading="lazy">
+<figcaption>Página 1 del tablero: diferencia de error de cada modelo contra el ingenuo, con intervalos del 95 %.</figcaption>
+</figure>
+</li>
+<li>
+<p>Antes de evaluar cualquier modelo definí tres regímenes de inflación con el promedio móvil de 3 meses: baja, menos de 3 % mensual; media, de 3 % a menos de 6 %; alta, 6 % o más. Después medí el error del ingenuo en cada uno.</p>
+<figure>
+<img src="../../assets/img/inflation-forecast/02-donde-falla-el-ingenuo.png" alt="Página 2: barras con la parte del error absoluto del ingenuo por régimen de inflación, y tabla del error por horizonte y régimen" width="1376" height="731" loading="lazy">
+<figcaption>Página 2: parte del error del ingenuo que aporta cada régimen.</figcaption>
+</figure>
+</li>
+<li>
+<p>Comparé la inflación real con los pronósticos. Los saltos de 2023 pesan mucho, pero sin los 6 orígenes cuyo mes objetivo cae entre agosto de 2023 y enero de 2024, las conclusiones no cambian.</p>
+<figure>
+<img src="../../assets/img/inflation-forecast/03-real-vs-pronostico.png" alt="Página 3: líneas de la inflación mensual real, el pronóstico ingenuo y el pronóstico de un modelo, de 2020 a 2026" width="1326" height="722" loading="lazy">
+<figcaption>Página 3: inflación real, pronóstico ingenuo y pronóstico del modelo elegido.</figcaption>
+</figure>
+</li>
+<li>
+<p>Entrené un modelo global de gradient boosting sobre 126 series (18 series del IPC por 7 regiones). Guardé los resultados en PostgreSQL y registré 30 corridas en MLflow.</p>
+<figure>
+<img src="../../assets/img/inflation-forecast/04-panel-y-limites.png" alt="Página 4: tablas del panel de 126 series y de la prueba de sensibilidad, y lista de límites" width="1316" height="680" loading="lazy">
+<figcaption>Página 4: panel de 126 series, sensibilidad y límites.</figcaption>
+</figure>
+</li>
+</ol>
+</section>
+
+<section class="seccion">
+<h2>Qué encontré</h2>
+<p>Con solo la historia de la serie, ningún modelo (promedios móviles, ETS, ARIMA, gradient boosting) le ganó al pronóstico ingenuo con un intervalo que lo respalde, ni a 1, ni a 3, ni a 6 meses. El error absoluto medio del ingenuo fue de 1,148 puntos porcentuales a 1 mes, 1,890 a 3 meses y 2,558 a 6 meses.</p>
+<p>Lo útil es saber dónde falla. El régimen de inflación alta tiene 18 de los 81 orígenes a 1 mes, pero concentra el 59,6 % del error absoluto total del ingenuo. A 1 mes, la mediana del error es de 0,30 puntos en el régimen bajo y de 2,00 en el alto.</p>
+</section>
+
+<section class="seccion">
+<h2>Qué haría distinto hoy</h2>
+<ul class="puntos">
+<li>Sumaría variables exógenas, como el tipo de cambio: el proyecto usa solo la historia de la serie.</li>
+<li>Validaría con los datos tal como estaban disponibles en cada fecha, no con la versión de hoy.</li>
+<li>Corregiría por comparaciones múltiples al comparar nueve métodos con el ingenuo.</li>
+</ul>
+</section>
+
+<ul class="enlaces">
+<li><a href="https://github.com/didacus7771/Proyectos_by_Diego_Robledo/tree/main/argentina_inflation_forecast">Ver el código en GitHub</a></li>
+<li><a href="https://github.com/didacus7771/Proyectos_by_Diego_Robledo/blob/main/argentina_inflation_forecast/dashboard/inflation_forecast.pdf">Tablero (PDF)</a></li>
+</ul>
+<p class="volver"><a href="../index.html">← Volver al inicio</a></p>
+</article>
+</main>
+<footer class="pie">
+<p>© 2026 Diego Robledo. Sitio estático, sin cookies ni analítica.</p>
+</footer>
+
+</body>
+</html>

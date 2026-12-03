@@ -1,0 +1,509 @@
+{
+  "proyectos": [
+    {
+      "slug": "resources-volume-price",
+      "grupo": "destacado",
+      "anio": "2026",
+      "carpeta": "argentina_resources_volume_price",
+      "tablero_pdf": "argentina_resources_volume_price/dashboard/P-Sectores.pdf",
+      "titulo": {
+        "es": "¿Volumen o precio? El peso de los recursos naturales en la economía argentina, 2010-2025",
+        "en": "Volume or price? Natural resources in Argentina's economy, 2010-2025"
+      },
+      "titulo_corto": {
+        "es": "¿Volumen o precio? Recursos naturales, 2010-2025",
+        "en": "Volume or price? Natural resources, 2010-2025"
+      },
+      "tipo": "pregunta",
+      "pregunta": {
+        "es": "¿Cómo cambió el peso de los recursos naturales (hidrocarburos, minería y ganadería) en la economía argentina entre 2010 y 2025, y cuánto de ese cambio fue producción real y cuánto efecto precio?",
+        "en": "How did the weight of natural resources (hydrocarbons, metal mining and livestock) in Argentina's gross value added change between 2010 and 2025, and how much of that change was real output and how much was relative price?"
+      },
+      "stack": {"es": "Python (pandas), PostgreSQL en Docker, Power BI", "en": "Python (pandas), PostgreSQL in Docker, Power BI"},
+      "resultado_corto": {
+        "es": "El peso de las tres ramas casi no cambió, pero ganadería e hidrocarburos ganaron por volumen (+0,47 y +0,50 puntos porcentuales) y perdieron por precio (−0,60 y −0,59).",
+        "en": "The shares barely moved, but livestock and hydrocarbons gained from volume (+0.47 and +0.50 percentage points) and lost from price (−0.60 and −0.59)."
+      },
+      "pasos": [
+        {
+          "texto": {
+            "es": "Descargué del INDEC el archivo de valor bruto de producción y valor agregado bruto por rama de actividad (base 2004). Para cada rama separé el cambio de su participación en dos partes que suman exacto: el efecto volumen y el efecto precio. La primera página del tablero muestra la respuesta para ganadería, hidrocarburos y minería metalífera.",
+            "en": "I downloaded INDEC's file of gross output and gross value added by industry (base year 2004). For each industry I split the change in its share into two parts that add up exactly: the volume effect and the price effect. The first page of the dashboard shows the answer for livestock, hydrocarbons and metal mining."
+          },
+          "imagen": "resources-volume-price/01-respuesta.png",
+          "pie": {"es": "Página 1 del tablero: cambio total, efecto volumen y efecto precio de cada rama, 2010-2025.", "en": "Dashboard page 1: total change, volume effect and price effect by industry, 2010-2025."},
+          "alt": {"es": "Página 1: tarjetas con el cambio total, el efecto volumen y el efecto precio de ganadería, hidrocarburos y minería metalífera, y barras con los dos efectos por rama", "en": "Page 1: cards with the total change, volume effect and price effect for livestock, hydrocarbons and metal mining, and bars with both effects by industry"}
+        },
+        {
+          "texto": {
+            "es": "Calculé la participación de cada rama a precios corrientes y en volumen, con la misma escala, y el precio relativo que une las dos. Cargué los datos en PostgreSQL, que corre en Docker: 9 tablas y 5 vistas.",
+            "en": "I computed each industry's share at current prices and in volume, on the same scale, and the relative price that links them. I loaded the data into PostgreSQL running in Docker: 9 tables and 5 views."
+          },
+          "imagen": "resources-volume-price/02-participacion.png",
+          "pie": {"es": "Página 2: participación a precios corrientes y en volumen, y precio relativo.", "en": "Page 2: share at current prices and in volume, and relative price."},
+          "alt": {"es": "Página 2: líneas de participación a precios corrientes y en volumen, y líneas del índice de precio relativo de las tres ramas", "en": "Page 2: lines of the share at current prices and in volume, and lines of the relative price index of the three industries"}
+        },
+        {
+          "texto": {
+            "es": "Repetí la descomposición año por año y en bloques fijos de 5 años. Fijé los cortes antes de mirar los resultados.",
+            "en": "I repeated the decomposition year by year and in fixed 5-year blocks. I set the periods before looking at the results."
+          },
+          "imagen": "resources-volume-price/03-anio-por-anio.png",
+          "pie": {"es": "Página 3: efecto volumen y efecto precio de cada año, y acumulado por bloques de 5 años.", "en": "Page 3: volume and price effects for each year, and cumulative by 5-year block."},
+          "alt": {"es": "Página 3: barras anuales con el efecto volumen y el efecto precio de la rama elegida, y tabla de efectos por período", "en": "Page 3: annual bars with the volume effect and the price effect of the selected industry, and a table of effects by period"}
+        },
+        {
+          "texto": {
+            "es": "Medí cuánto aportó cada rama al crecimiento real de cada año, con un cálculo de control a precios del año anterior para corregir el sesgo de una base vieja.",
+            "en": "I measured how much each industry added to real growth each year, with a control calculation at previous-year prices to correct the bias of an old base year."
+          },
+          "imagen": "resources-volume-price/04-motores.png",
+          "pie": {"es": "Página 4: aporte de cada rama al crecimiento real, anual y acumulado.", "en": "Page 4: each industry's contribution to real growth, annual and cumulative."},
+          "alt": {"es": "Página 4: barras del aporte de cada grupo al crecimiento real y líneas del aporte acumulado de las tres ramas", "en": "Page 4: bars with each group's contribution to real growth and lines with the cumulative contribution of the three industries"}
+        },
+        {
+          "texto": {
+            "es": "Agregué el valor retenido: qué parte del valor de producción de cada rama queda como valor agregado.",
+            "en": "I added retained value: the part of each industry's gross output that remains as value added."
+          },
+          "imagen": "resources-volume-price/05-valor-retenido.png",
+          "pie": {"es": "Página 5: valor agregado sobre valor de producción, por rama.", "en": "Page 5: value added over gross output, by industry."},
+          "alt": {"es": "Página 5: líneas del valor agregado sobre el valor de producción y tabla de 2025 por rama", "en": "Page 5: lines of value added over gross output and a 2025 table by industry"}
+        },
+        {
+          "texto": {
+            "es": "Cerré el tablero con la fuente, el método, los límites y un control: volumen más precio da el cambio total. La mayor diferencia fue de 6,5E-15 puntos porcentuales, un error de redondeo de la computadora.",
+            "en": "I closed the dashboard with the source, the method, the limits and a check: volume plus price equals the total change. The largest difference was 6.5E-15 percentage points, a computer rounding error."
+          },
+          "imagen": "resources-volume-price/06-metodo.png",
+          "pie": {"es": "Página 6: método, límites y control de la identidad.", "en": "Page 6: method, limits and identity check."},
+          "alt": {"es": "Página 6: texto con fuente, método, cortes y límites, y tarjeta de control de la identidad", "en": "Page 6: text with source, method, periods and limits, and a card with the identity check"}
+        }
+      ],
+      "encontre": [
+        {
+          "es": "Entre 2010 y 2025, el peso de las tres ramas en el valor agregado casi no cambió: ganadería bajó 0,13 puntos porcentuales, hidrocarburos 0,09 y minería metalífera subió 0,04. Detrás de ese resultado hay dos movimientos opuestos. Ganadería e hidrocarburos produjeron más que el resto de la economía (efecto volumen de +0,47 y +0,50 puntos), pero sus precios subieron menos que el promedio (efecto precio de −0,60 y −0,59). La minería metalífera fue la excepción: ganó por precio (+0,20) y perdió por volumen (−0,16).",
+          "en": "Between 2010 and 2025, the share of the three industries in value added barely moved: livestock fell 0.13 percentage points, hydrocarbons 0.09, and metal mining rose 0.04. Behind that result are two opposite movements. Livestock and hydrocarbons grew more than the rest of the economy (volume effect of +0.47 and +0.50 points), while their prices rose less than average (price effect of −0.60 and −0.59). Metal mining was the exception: it gained from price (+0.20) and lost from volume (−0.16)."
+        },
+        {
+          "es": "Con promedios 2010-2012 contra 2023-2025, el signo de cada parte se mantiene. En ganadería, el precio fue el componente más grande del cambio en 14 de los 15 años. El análisis describe qué pasó, no por qué.",
+          "en": "With 2010-2012 against 2023-2025 averages, the sign of each part holds. In livestock, price was the larger component of the change in 14 of the 15 years. The analysis describes what happened, not why."
+        }
+      ],
+      "distinto": [
+        {"es": "Sumaría variables externas para estudiar el efecto precio: hoy el análisis no tiene una explicación causal.", "en": "Add external variables to study the price effect: today the analysis has no causal explanation."},
+        {"es": "Haría que el tablero final se pueda regenerar desde el código: lo retoqué a mano en Power BI Desktop y el generador ya no reproduce la versión final.", "en": "Make the final dashboard reproducible from code: I adjusted it by hand in Power BI Desktop, and the generator no longer reproduces the final version."},
+        {"es": "Volvería a correr el cálculo cuando el INDEC revise 2024 y 2025, que hoy son datos provisorio y preliminar.", "en": "Rerun the calculation when INDEC revises 2024 and 2025, which are provisional and preliminary data today."}
+      ]
+    },
+    {
+      "slug": "inflation-forecast",
+      "grupo": "destacado",
+      "anio": "2026",
+      "carpeta": "argentina_inflation_forecast",
+      "tablero_pdf": "argentina_inflation_forecast/dashboard/inflation_forecast.pdf",
+      "titulo": {
+        "es": "Pronóstico de inflación mensual en Argentina",
+        "en": "Forecasting monthly inflation in Argentina"
+      },
+      "tipo": "pregunta",
+      "pregunta": {
+        "es": "Usando solo la historia de la inflación mensual argentina (IPC del INDEC), ¿con cuánta anticipación y con qué error se puede pronosticar mejor que con un método ingenuo, y en qué regímenes de inflación falla el pronóstico?",
+        "en": "Using only the history of Argentina's monthly CPI inflation, how far ahead and with what error can it be forecast better than a naive method, and in which inflation regimes does the forecast fail?"
+      },
+      "stack": {"es": "Python, statsmodels, scikit-learn, MLflow, PostgreSQL en Docker, Power BI", "en": "Python, statsmodels, scikit-learn, MLflow, PostgreSQL in Docker, Power BI"},
+      "resultado_corto": {
+        "es": "Con solo la historia de la serie, ningún modelo le ganó al pronóstico ingenuo con un intervalo que lo respalde; el régimen de inflación alta concentra cerca del 60 % de su error.",
+        "en": "Using only the history of the series, no model beat the naive forecast with an interval that supports it; the high-inflation regime accounts for about 60 % of its error."
+      },
+      "pasos": [
+        {
+          "texto": {
+            "es": "Tomé la serie del IPC del INDEC, de diciembre de 2016 a septiembre de 2026, y comparé nueve métodos de pronóstico a 1, 3 y 6 meses contra el pronóstico ingenuo, que repite el último valor observado. Validé con origen móvil: en cada fecha, cada modelo se ajusta solo con los datos disponibles hasta ese momento.",
+            "en": "I took INDEC's CPI series, from December 2016 to September 2026, and compared nine forecasting methods at 1, 3 and 6 months against the naive forecast, which repeats the last observed value. I validated with a rolling origin: at each date, every model is fitted only with the data available up to that point."
+          },
+          "imagen": "inflation-forecast/01-resultado.png",
+          "pie": {"es": "Página 1 del tablero: diferencia de error de cada modelo contra el ingenuo, con intervalos del 95 %.", "en": "Dashboard page 1: each model's error difference against the naive forecast, with 95 % intervals."},
+          "alt": {"es": "Página 1: tarjetas con el error medio del pronóstico ingenuo a 1, 3 y 6 meses, y barras con la diferencia de error de cada modelo contra el ingenuo", "en": "Page 1: cards with the naive forecast's mean error at 1, 3 and 6 months, and bars with each model's error difference against the naive forecast"}
+        },
+        {
+          "texto": {
+            "es": "Antes de evaluar cualquier modelo definí tres regímenes de inflación con el promedio móvil de 3 meses: baja, menos de 3 % mensual; media, de 3 % a menos de 6 %; alta, 6 % o más. Después medí el error del ingenuo en cada uno.",
+            "en": "Before evaluating any model, I defined three inflation regimes from the 3-month moving average: low, below 3 % a month; medium, from 3 % to below 6 %; high, 6 % or more. Then I measured the naive forecast's error in each one."
+          },
+          "imagen": "inflation-forecast/02-donde-falla-el-ingenuo.png",
+          "pie": {"es": "Página 2: parte del error del ingenuo que aporta cada régimen.", "en": "Page 2: share of the naive forecast's error from each regime."},
+          "alt": {"es": "Página 2: barras con la parte del error absoluto del ingenuo por régimen de inflación, y tabla del error por horizonte y régimen", "en": "Page 2: bars with the share of the naive forecast's absolute error by inflation regime, and a table of the error by horizon and regime"}
+        },
+        {
+          "texto": {
+            "es": "Comparé la inflación real con los pronósticos. Los saltos de 2023 pesan mucho, pero sin los 6 orígenes cuyo mes objetivo cae entre agosto de 2023 y enero de 2024, las conclusiones no cambian.",
+            "en": "I compared actual inflation with the forecasts. The 2023 jumps weigh heavily, but without the 6 origins whose target month falls between August 2023 and January 2024, the conclusions do not change."
+          },
+          "imagen": "inflation-forecast/03-real-vs-pronostico.png",
+          "pie": {"es": "Página 3: inflación real, pronóstico ingenuo y pronóstico del modelo elegido.", "en": "Page 3: actual inflation, naive forecast and the selected model's forecast."},
+          "alt": {"es": "Página 3: líneas de la inflación mensual real, el pronóstico ingenuo y el pronóstico de un modelo, de 2020 a 2026", "en": "Page 3: lines of actual monthly inflation, the naive forecast and one model's forecast, from 2020 to 2026"}
+        },
+        {
+          "texto": {
+            "es": "Entrené un modelo global de gradient boosting sobre 126 series (18 series del IPC por 7 regiones). Guardé los resultados en PostgreSQL y registré 30 corridas en MLflow.",
+            "en": "I trained a global gradient boosting model on 126 series (18 CPI series by 7 regions). I stored the results in PostgreSQL and logged 30 runs in MLflow."
+          },
+          "imagen": "inflation-forecast/04-panel-y-limites.png",
+          "pie": {"es": "Página 4: panel de 126 series, sensibilidad y límites.", "en": "Page 4: 126-series panel, sensitivity and limits."},
+          "alt": {"es": "Página 4: tablas del panel de 126 series y de la prueba de sensibilidad, y lista de límites", "en": "Page 4: tables of the 126-series panel and of the sensitivity test, and a list of limits"}
+        }
+      ],
+      "encontre": [
+        {
+          "es": "Con solo la historia de la serie, ningún modelo (promedios móviles, ETS, ARIMA, gradient boosting) le ganó al pronóstico ingenuo con un intervalo que lo respalde, ni a 1, ni a 3, ni a 6 meses. El error absoluto medio del ingenuo fue de 1,148 puntos porcentuales a 1 mes, 1,890 a 3 meses y 2,558 a 6 meses.",
+          "en": "Using only the history of the series, no model (moving averages, ETS, ARIMA, gradient boosting) beat the naive forecast with an interval that supports it, at 1, 3 or 6 months. The naive forecast's mean absolute error was 1.148 percentage points at 1 month, 1.890 at 3 months and 2.558 at 6 months."
+        },
+        {
+          "es": "Lo útil es saber dónde falla. El régimen de inflación alta tiene 18 de los 81 orígenes a 1 mes, pero concentra el 59,6 % del error absoluto total del ingenuo. A 1 mes, la mediana del error es de 0,30 puntos en el régimen bajo y de 2,00 en el alto.",
+          "en": "The useful part is knowing where it fails. The high-inflation regime has 18 of the 81 origins at 1 month, yet it accounts for 59.6 % of the naive forecast's total absolute error. At 1 month, the median error is 0.30 points in the low regime and 2.00 in the high regime."
+        }
+      ],
+      "distinto": [
+        {"es": "Sumaría variables exógenas, como el tipo de cambio: el proyecto usa solo la historia de la serie.", "en": "Add exogenous variables, such as the exchange rate: the project uses only the history of the series."},
+        {"es": "Validaría con los datos tal como estaban disponibles en cada fecha, no con la versión de hoy.", "en": "Validate with the data as they were available at each date, not with today's version."},
+        {"es": "Corregiría por comparaciones múltiples al comparar nueve métodos con el ingenuo.", "en": "Correct for multiple comparisons when comparing nine methods with the naive forecast."}
+      ]
+    },
+    {
+      "slug": "weather-airflow",
+      "grupo": "etl",
+      "anio": "2024",
+      "carpeta": "weather_airflow",
+      "titulo": {"es": "Pronóstico del clima de Buenos Aires con Airflow", "en": "Buenos Aires weather forecast with Airflow"},
+      "tipo": "proposito",
+      "pregunta": {
+        "es": "Practicar un pipeline chico y completo: una API pública, una tabla limpia y una ejecución diaria con Apache Airflow.",
+        "en": "Practice a small, complete pipeline: a public API, a clean table and a daily run with Apache Airflow."
+      },
+      "stack": {"es": "Python, pandas, Apache Airflow, OpenWeatherMap API, AWS EC2 (en 2024)", "en": "Python, pandas, Apache Airflow, OpenWeatherMap API, AWS EC2 (in 2024)"},
+      "que_hace": {
+        "es": "Descarga una vez por día, con Airflow, el pronóstico de 5 días de Buenos Aires desde la API de OpenWeatherMap y lo agrega a un CSV sin duplicados.",
+        "en": "Pulls the 5-day forecast for Buenos Aires from the OpenWeatherMap API once a day with Airflow and appends it to a CSV without duplicates."
+      },
+      "pasos": [
+        {
+          "texto": {
+            "es": "Escribí un script en Python que pide a la API de OpenWeatherMap el pronóstico de Buenos Aires para los próximos 5 días, en pasos de 3 horas, y arma una tabla con la fecha y la temperatura en °C. Lo armé como un DAG de Airflow que guarda la tabla en un CSV.",
+            "en": "I wrote a Python script that requests the Buenos Aires forecast from the OpenWeatherMap API for the next 5 days, in 3-hour steps, and builds a table with the date and the temperature in °C. I set it up as an Airflow DAG that saves the table to a CSV."
+          },
+          "codigo": {
+            "lenguaje": "python",
+            "texto": "from airflow import DAG\nfrom airflow.operators import PythonOperator\nfrom datetime import datetime, timedelta\nimport requests\nimport json\nimport pandas as pd\nfrom datetime import datetime, timedelta\n\ndefault_args = {\n    'owner': 'didacus',\n    'start_date': datetime(2024, 2, 27),\n    'retries': 1,\n    'retry_delay': timedelta(minutes=5),\n}\n\ndef obtener_datos_temperatura(api_key, ciudad, fecha_inicio, dias):\n    fecha_inicio_str = fecha_inicio.strftime('%Y-%m-%d')\n    fecha_fin = fecha_inicio + timedelta(days=dias)\n    fecha_fin_str = fecha_fin.strftime('%Y-%m-%d')\n    api_url = f'http://api.openweathermap.org/data/2.5/forecast?q={ciudad}&appid={api_key}&start={fecha_inicio_str}&end={fecha_fin_str}&units=metric'\n    response = requests.get(api_url)\n    data = json.loads(response.text)\n    df = pd.DataFrame({\n        'Fecha': [registro['dt_txt'] for registro in data['list']],\n        'Temperatura (Celsius)': [registro['main']['temp'] for registro in data['list']],\n    })\n\n    return df\n\ndef guardar_datos_en_csv(df, nombre_archivo):\n    df.to_csv(nombre_archivo, index=False)\n\ndef ejecutar_script(**kwargs):\n    clave_api = '********'\n    ciudad_buenos_aires = 'Buenos Aires, AR'\n    fecha_inicio = datetime(2024, 2, 27)"
+          },
+          "pie": {"es": "El DAG en el editor de la instancia (versión de 2024).", "en": "The DAG in the instance's editor (2024 version)."}
+        },
+        {
+          "texto": {
+            "es": "Para correr Airflow lancé una instancia EC2 de AWS con Ubuntu 22.04, de tipo t2.small.",
+            "en": "To run Airflow, I launched an AWS EC2 instance with Ubuntu 22.04, type t2.small."
+          },
+          "imagen": "weather-airflow/02-ec2-instancia.png",
+          "pie": {"es": "Resumen de la instancia antes de lanzarla.", "en": "Instance summary before launching it."},
+          "alt": {"es": "Consola de AWS con el resumen de la instancia EC2: Ubuntu 22.04, tipo t2.small y el botón Lanzar instancia", "en": "AWS console with the EC2 instance summary: Ubuntu 22.04, type t2.small and the Launch instance button"}
+        },
+        {
+          "texto": {
+            "es": "Instalé Airflow en la instancia y edité airflow.cfg para que lea los DAG desde la carpeta del proyecto.",
+            "en": "I installed Airflow on the instance and edited airflow.cfg so it reads the DAGs from the project folder."
+          },
+          "imagen": "weather-airflow/03-airflow-cfg.png",
+          "pie": {"es": "airflow.cfg con dags_folder apuntando a la carpeta weather_dag.", "en": "airflow.cfg with dags_folder pointing to the weather_dag folder."},
+          "alt": {"es": "Archivo airflow.cfg en la terminal, con la línea dags_folder apuntando a la carpeta weather_dag", "en": "The airflow.cfg file in the terminal, with the dags_folder line pointing to the weather_dag folder"}
+        },
+        {
+          "texto": {
+            "es": "El DAG apareció en la interfaz de Airflow, programado una vez por día y con un reintento a los 5 minutos si falla.",
+            "en": "The DAG appeared in the Airflow interface, scheduled once a day with one retry after 5 minutes if it fails."
+          },
+          "imagen": "weather-airflow/04-lista-dags.png",
+          "pie": {"es": "mi_dag en la lista de Airflow, con frecuencia diaria.", "en": "mi_dag in the Airflow list, with a daily schedule."},
+          "alt": {"es": "Lista de DAG de Airflow con mi_dag, programado cada 1 día, junto a los DAG de ejemplo", "en": "Airflow DAG list with mi_dag, scheduled every 1 day, next to the example DAGs"}
+        },
+        {
+          "texto": {
+            "es": "La tarea ejecutar_script terminó con éxito.",
+            "en": "The ejecutar_script task finished successfully."
+          },
+          "imagen": "weather-airflow/05-dag-ejecutado.png",
+          "pie": {"es": "Una ejecución del DAG en Airflow.", "en": "One run of the DAG in Airflow."},
+          "alt": {"es": "Vista de grafo de Airflow con la tarea ejecutar_script en estado success", "en": "Airflow graph view with the ejecutar_script task in success state"}
+        }
+      ],
+      "encontre": [
+        {
+          "es": "El DAG corrió en Airflow sobre la instancia EC2 y generó el CSV: cada descarga trae 40 filas, 5 días en pasos de 3 horas. En la revisión de 2026, el código publicado pasó a agregar las filas nuevas al CSV sin duplicar fechas, en lugar de sobrescribirlo, y ya no usa AWS. En esa revisión no se volvió a ejecutar la llamada real a la API ni el DAG dentro de Airflow.",
+          "en": "The DAG ran in Airflow on the EC2 instance and produced the CSV: each download has 40 rows, 5 days in 3-hour steps. In the 2026 review, the published code changed to append new rows to the CSV without duplicating dates, instead of overwriting it, and it no longer uses AWS. That review did not run the real API call or the DAG inside Airflow again."
+        }
+      ],
+      "distinto": [
+        {"es": "Guardaría temperaturas observadas, no solo pronósticos, y el historial de cómo cambia cada pronóstico.", "en": "Store observed temperatures, not only forecasts, and the history of how each forecast changes."},
+        {"es": "Guardaría los datos en una base o en almacenamiento de objetos, no en un CSV junto al script. En 2024 el código tenía una función para subir el archivo a S3, pero estaba vacía: nunca subió datos.", "en": "Store the data in a database or object storage, not in a CSV next to the script. In 2024 the code had a function to upload the file to S3, but it was empty: it never uploaded any data."},
+        {"es": "Conservaría la humedad y el viento, no solo la temperatura.", "en": "Keep humidity and wind, not only the temperature."}
+      ]
+    },
+    {
+      "slug": "youtube-comments",
+      "grupo": "etl",
+      "anio": "2024",
+      "carpeta": "etl_yt",
+      "titulo": {"es": "Comentarios de YouTube en un CSV", "en": "YouTube comments to a CSV"},
+      "tipo": "proposito",
+      "pregunta": {
+        "es": "Aprender a usar la API de YouTube para extraer los comentarios de un video, guardarlos en un CSV y programar la extracción con Airflow.",
+        "en": "Learn to use the YouTube API to extract the comments of a video, save them to a CSV and schedule the extraction with Airflow."
+      },
+      "stack": {"es": "Python, pandas, YouTube Data API v3, Docker, Apache Airflow", "en": "Python, pandas, YouTube Data API v3, Docker, Apache Airflow"},
+      "que_hace": {
+        "es": "Extrae los comentarios de un video con la YouTube Data API v3, con un DAG de Airflow.",
+        "en": "Extracts the comments of a YouTube video with the YouTube Data API v3, with an Airflow DAG."
+      },
+      "pasos": [
+        {
+          "texto": {
+            "es": "Activé la YouTube Data API v3 en la consola de Google Cloud y generé una clave de API.",
+            "en": "I enabled the YouTube Data API v3 in the Google Cloud console and created an API key."
+          },
+          "imagen": "youtube-comments/01-youtube-data-api.png",
+          "pie": {"es": "La API elegida en la biblioteca de Google Cloud.", "en": "The chosen API in the Google Cloud library."},
+          "alt": {"es": "Biblioteca de APIs de Google Cloud con la tarjeta de YouTube Data API v3 señalada con una flecha", "en": "Google Cloud API library with the YouTube Data API v3 card marked with an arrow"}
+        },
+        {
+          "texto": {
+            "es": "Escribí un script en Python que pide los comentarios de primer nivel de un video, de a 100 por página, y sigue el token de la página siguiente hasta el final. Lo empaqueté en una imagen de Docker.",
+            "en": "I wrote a Python script that requests the top-level comments of a video, 100 per page, and follows the next-page token to the end. I packaged it in a Docker image."
+          },
+          "codigo": {
+            "lenguaje": "bash",
+            "texto": "<usuario>@<equipo>:~/projects/etl_yt$ docker build -t yt_etl ."
+          },
+          "pie": {"es": "Construcción de la imagen yt_etl.", "en": "Building the yt_etl image."}
+        },
+        {
+          "texto": {
+            "es": "Corrí el ETL en un contenedor creado a partir de esa imagen.",
+            "en": "I ran the ETL in a container created from that image."
+          },
+          "imagen": "youtube-comments/03-contenedor.png",
+          "pie": {"es": "El contenedor del ETL corriendo en Docker Desktop.", "en": "The ETL container running in Docker Desktop."},
+          "alt": {"es": "Docker Desktop con el contenedor proyecto_etl, de la imagen yt_etl, en estado Running", "en": "Docker Desktop with the proyecto_etl container, from the yt_etl image, in Running state"}
+        },
+        {
+          "texto": {
+            "es": "Programé un DAG de Airflow para correrlo una vez por día, con un reintento a los 5 minutos. En la revisión de 2026 encontré un error: el DAG le pasaba a Python la carpeta del proyecto en lugar del script y no revisaba el resultado, así que la tarea podía figurar como exitosa sin haber descargado nada. Hoy el DAG importa la función del script.",
+            "en": "I scheduled an Airflow DAG to run it once a day, with one retry after 5 minutes. In the 2026 review I found a bug: the DAG passed the project folder to Python instead of the script and did not check the result, so the task could show as successful without having downloaded anything. Today the DAG imports the function from the script."
+          },
+          "imagen": "youtube-comments/04-dag-ejecutado.png",
+          "pie": {"es": "La tarea en verde en Airflow (versión de 2024; ver el error en el texto).", "en": "The task in green in Airflow (2024 version; see the bug in the text)."},
+          "alt": {"es": "Vista de grafo de Airflow con la tarea ejecutar_script en estado success", "en": "Airflow graph view with the ejecutar_script task in success state"}
+        }
+      ],
+      "encontre": [
+        {
+          "es": "El script generó un CSV con dos columnas: usuario y comentario. Son solo comentarios de primer nivel: las respuestas no se descargan. En 2024 el archivo guardaba el nombre de usuario de cada autor; la versión publicada hoy incluye una muestra de 200 comentarios sin usuarios.",
+          "en": "The script produced a CSV with two columns: user and comment. They are top-level comments only: replies are not downloaded. In 2024 the file kept each author's user name; the version published today includes a sample of 200 comments without user names."
+        }
+      ],
+      "distinto": [
+        {"es": "Probaría que el DAG realmente produce el archivo, no solo que la tarea termina en verde.", "en": "Test that the DAG actually produces the file, not just that the task ends in green."},
+        {"es": "Haría una carga incremental en lugar de descargar todos los comentarios y sobrescribir el archivo en cada corrida.", "en": "Use an incremental load instead of downloading every comment and overwriting the file on each run."},
+        {"es": "Controlaría la cuota de la API: cada página consume unidades, y un video con muchos comentarios puede agotar la cuota diaria.", "en": "Keep track of the API quota: each page costs quota units, and a video with many comments can use up the daily quota."}
+      ]
+    },
+    {
+      "slug": "global-inflation-etl",
+      "grupo": "etl",
+      "anio": "2024",
+      "carpeta": "inflation_rate_project",
+      "titulo": {"es": "Inflación global: de un CSV a Snowflake", "en": "Global inflation: from a CSV to Snowflake"},
+      "tipo": "proposito",
+      "pregunta": {
+        "es": "Probar cómo se integran PostgreSQL, Docker, Airbyte y Snowflake con un conjunto de datos de inflación de 196 países.",
+        "en": "Test how PostgreSQL, Docker, Airbyte and Snowflake work together with an inflation dataset of 196 countries."
+      },
+      "stack": {"es": "Python, pandas, Docker, PostgreSQL, Airbyte, Snowflake", "en": "Python, pandas, Docker, PostgreSQL, Airbyte, Snowflake"},
+      "que_hace": {
+        "es": "Limpia con pandas un CSV de inflación global (196 países); la carga en PostgreSQL en Docker y la sincronización a Snowflake con Airbyte fueron manuales.",
+        "en": "Cleans a global inflation CSV (196 countries) with pandas; loading it into PostgreSQL on Docker and syncing it to Snowflake with Airbyte were manual."
+      },
+      "pasos": [
+        {
+          "texto": {
+            "es": "Partí de un CSV de Kaggle con la inflación anual de 196 países: 47 columnas, una por año desde 1980. Conté los nulos por año y vi que se concentran antes de 2000, así que trabajé desde ese año.",
+            "en": "I started from a Kaggle CSV with the annual inflation of 196 countries: 47 columns, one per year from 1980. I counted the nulls per year and saw that most are before 2000, so I worked from that year on."
+          },
+          "imagen": "global-inflation-etl/02-nulos-por-anio.png",
+          "pie": {"es": "Nulos por año: muchos antes de 2000, pocos después.", "en": "Nulls per year: many before 2000, few after."},
+          "alt": {"es": "Notebook con el conteo de valores nulos por año, de 1980 a 2024", "en": "Notebook with the count of null values per year, from 1980 to 2024"}
+        },
+        {
+          "texto": {
+            "es": "Pasé los años a una sola columna con melt(): una fila por país y año, de 2000 a 2022.",
+            "en": "I moved the years into a single column with melt(): one row per country and year, from 2000 to 2022."
+          },
+          "imagen": "global-inflation-etl/03-melt.png",
+          "pie": {"es": "Formato largo: país, indicador, año e inflación.", "en": "Long format: country, indicator, year and inflation."},
+          "alt": {"es": "Notebook con el código de melt y la tabla resultante con país, indicador, año e inflación", "en": "Notebook with the melt code and the resulting table with country, indicator, year and inflation"}
+        },
+        {
+          "texto": {
+            "es": "Separé los países por continente con listas escritas a mano y agregué una columna Continent. África, por ejemplo, quedó con 1.081 filas.",
+            "en": "I split the countries by continent with hand-written lists and added a Continent column. Africa, for example, ended up with 1,081 rows."
+          },
+          "imagen": "global-inflation-etl/04-africa.png",
+          "pie": {"es": "El subconjunto de África.", "en": "The Africa subset."},
+          "alt": {"es": "Tabla de países africanos con indicador, año e inflación", "en": "Table of African countries with indicator, year and inflation"}
+        },
+        {
+          "texto": {
+            "es": "Levanté PostgreSQL en Docker con Docker Compose y cargué los CSV a mano con \\COPY, en dos bases: una con la tabla global y otra con una tabla por continente.",
+            "en": "I started PostgreSQL in Docker with Docker Compose and loaded the CSV files by hand with \\COPY, into two databases: one with the global table and one with a table per continent."
+          },
+          "imagen": "global-inflation-etl/05-tabla-postgres.png",
+          "pie": {"es": "La tabla de destino en PostgreSQL.", "en": "The target table in PostgreSQL."},
+          "alt": {"es": "Sentencia CREATE TABLE infl_global en psql, con las columnas Id, Country, Indicator, Year, Inflation y Continent", "en": "CREATE TABLE infl_global statement in psql, with the columns Id, Country, Indicator, Year, Inflation and Continent"}
+        },
+        {
+          "texto": {
+            "es": "Preparé una cuenta de prueba de Snowflake con el script de configuración que propone Airbyte, adaptado para crear mi rol, warehouse, base de datos y esquema.",
+            "en": "I prepared a Snowflake trial account with the setup script that Airbyte provides, adapted to create my own role, warehouse, database and schema."
+          },
+          "codigo": {
+            "lenguaje": "sql",
+            "texto": "-- set variables (these need to be uppercase)\nset airbyte_role = 'ADMIN';\nset airbyte_username = 'DIDACUS';\nset airbyte_warehouse = 'INFLATION';\nset airbyte_database = 'INFLATION';\nset airbyte_schema = 'INFLATION_GLOBAL';\nset airbyte_schema = 'INFLATION_CONTINENT';\n\n-- set user password\nset airbyte_password ='********';\n\nbegin;"
+          },
+          "pie": {"es": "Comienzo del script de configuración en Snowflake.", "en": "Start of the setup script in Snowflake."}
+        },
+        {
+          "texto": {
+            "es": "Con Airbyte corriendo en mi equipo conecté PostgreSQL como fuente y Snowflake como destino, y sincronicé a mano las cinco tablas por continente.",
+            "en": "With Airbyte running on my computer, I connected PostgreSQL as the source and Snowflake as the destination, and synced the five continent tables by hand."
+          },
+          "imagen": "global-inflation-etl/07-airbyte-sync.png",
+          "pie": {"es": "Airbyte con los cinco streams sincronizados.", "en": "Airbyte with the five synced streams."},
+          "alt": {"es": "Conexión de Airbyte de PostgreSQL a Snowflake con cinco streams, uno por continente, en estado On time", "en": "Airbyte connection from PostgreSQL to Snowflake with five streams, one per continent, in On time state"}
+        },
+        {
+          "texto": {
+            "es": "En Snowflake comprobé que llegaron las cinco tablas.",
+            "en": "In Snowflake I checked that the five tables arrived."
+          },
+          "imagen": "global-inflation-etl/08-snowflake-tablas.png",
+          "pie": {"es": "Las cinco tablas por continente en Snowflake.", "en": "The five continent tables in Snowflake."},
+          "alt": {"es": "Snowflake con el esquema INFLATION_CONTINENT y sus cinco tablas", "en": "Snowflake with the INFLATION_CONTINENT schema and its five tables"}
+        }
+      ],
+      "encontre": [
+        {
+          "es": "Las cuatro herramientas funcionaron juntas: los datos limpios pasaron de pandas a PostgreSQL y de ahí a Snowflake. El CSV combinado tiene 4.255 filas. La carga a PostgreSQL y la sincronización a Snowflake fueron manuales: no se pueden reproducir desde el código.",
+          "en": "The four tools worked together: the clean data went from pandas to PostgreSQL and from there to Snowflake. The combined CSV has 4,255 rows. Loading into PostgreSQL and syncing to Snowflake were manual: they cannot be reproduced from code."
+        }
+      ],
+      "distinto": [
+        {"es": "Revisaría las listas de países: 16 de los 196 quedaron afuera porque su nombre no coincidía con ninguna lista.", "en": "Review the country lists: 16 of the 196 countries were left out because their names did not match any list."},
+        {"es": "Evitaría que un país quede en dos continentes: Armenia, Azerbaiyán, Chipre, Georgia y Kazajistán aparecen dos veces.", "en": "Keep each country in a single continent: Armenia, Azerbaijan, Cyprus, Georgia and Kazakhstan appear twice."},
+        {"es": "Automatizaría la carga y la sincronización, que hice a mano.", "en": "Automate the load and the sync, which I did by hand."}
+      ]
+    },
+    {
+      "slug": "forest-area-etl",
+      "grupo": "etl",
+      "anio": "2024",
+      "carpeta": "forest_area_etl",
+      "titulo": {"es": "Superficie forestal: de un CSV a Snowflake", "en": "Forest area: from a CSV to Snowflake"},
+      "tipo": "proposito",
+      "pregunta": {
+        "es": "Repetir el pipeline del proyecto de inflación con otros datos: la superficie forestal de cada país.",
+        "en": "Repeat the inflation project's pipeline with other data: the forest area of each country."
+      },
+      "stack": {"es": "Python, pandas, Docker, PostgreSQL, Airbyte, Snowflake", "en": "Python, pandas, Docker, PostgreSQL, Airbyte, Snowflake"},
+      "que_hace": {
+        "es": "El mismo pipeline aplicado a la superficie forestal por continente.",
+        "en": "The same pipeline applied to forest-area data by continent."
+      },
+      "pasos": [
+        {
+          "texto": {
+            "es": "Partí de un CSV de Our World in Data con la superficie forestal en km²: 7.846 filas y 4 columnas, de 1990 a 2020. Los nulos estaban en la columna Code y eran filas de continentes y regiones, que no tienen código de país, así que no los imputé.",
+            "en": "I started from an Our World in Data CSV with forest area in km²: 7,846 rows and 4 columns, from 1990 to 2020. The nulls were in the Code column and belonged to continents and regions, which have no country code, so I did not impute them."
+          },
+          "imagen": "forest-area-etl/02-nulos-agregados.png",
+          "pie": {"es": "Las filas sin código son agregados regionales.", "en": "Rows without a code are regional aggregates."},
+          "alt": {"es": "Notebook con las filas que tienen Code nulo: África, Europa Occidental y otras regiones", "en": "Notebook with the rows that have a null Code: Africa, Western Europe and other regions"}
+        },
+        {
+          "texto": {
+            "es": "Fijé el plan: quedarme con los años 2000 a 2020, separar los países por continente, agregar una columna de continente y unir todo en una tabla.",
+            "en": "I set the plan: keep the years 2000 to 2020, split the countries by continent, add a continent column and combine everything into one table."
+          },
+          "imagen": "forest-area-etl/03-plan.png",
+          "pie": {"es": "El plan de transformación.", "en": "The transformation plan."},
+          "alt": {"es": "Lista de objetivos en el notebook: tomar datos de 2000 a 2020, separar por continente, agregar la columna de continente y unir", "en": "List of goals in the notebook: take data from 2000 to 2020, split by continent, add the continent column and combine"}
+        },
+        {
+          "texto": {
+            "es": "Levanté PostgreSQL en Docker con Docker Compose.",
+            "en": "I started PostgreSQL in Docker with Docker Compose."
+          },
+          "codigo": {
+            "lenguaje": "bash",
+            "texto": "PS C:\\Users\\<usuario>\\Documents\\forestation_proyect> docker compose -f postgres_docker.yml up -d"
+          },
+          "pie": {"es": "Comando para levantar PostgreSQL (terminal de PowerShell).", "en": "Command to start PostgreSQL (PowerShell terminal)."}
+        },
+        {
+          "texto": {
+            "es": "Cargué la tabla combinada en PostgreSQL con \\COPY: 4.269 filas.",
+            "en": "I loaded the combined table into PostgreSQL with \\COPY: 4,269 rows."
+          },
+          "imagen": "forest-area-etl/05-copy-postgres.png",
+          "pie": {"es": "Carga del CSV en PostgreSQL.", "en": "Loading the CSV into PostgreSQL."},
+          "alt": {"es": "Comando COPY en psql con la respuesta COPY 4269", "en": "COPY command in psql with the response COPY 4269"}
+        },
+        {
+          "texto": {
+            "es": "Configuré Snowflake como destino en Airbyte.",
+            "en": "I set Snowflake as the destination in Airbyte."
+          },
+          "imagen": "forest-area-etl/06-airbyte-destino.png",
+          "pie": {"es": "Destino Snowflake en Airbyte (el host está tapado).", "en": "Snowflake destination in Airbyte (the host is covered)."},
+          "alt": {"es": "Formulario de destino de Airbyte con rol, warehouse, base de datos, esquema y usuario; el host está tapado con un rectángulo negro", "en": "Airbyte destination form with role, warehouse, database, schema and user; the host is covered with a black rectangle"}
+        },
+        {
+          "texto": {
+            "es": "Sincronicé a mano la conexión de PostgreSQL a Snowflake.",
+            "en": "I synced the PostgreSQL to Snowflake connection by hand."
+          },
+          "imagen": "forest-area-etl/07-airbyte-sync.png",
+          "pie": {"es": "La conexión sincronizada.", "en": "The synced connection."},
+          "alt": {"es": "Conexión de Airbyte de Postgres a Snowflake con el stream fores_global en estado On time", "en": "Airbyte connection from Postgres to Snowflake with the fores_global stream in On time state"}
+        },
+        {
+          "texto": {
+            "es": "Los datos llegaron a Snowflake con la columna de continente.",
+            "en": "The data arrived in Snowflake with the continent column."
+          },
+          "imagen": "forest-area-etl/08-snowflake-tabla.png",
+          "pie": {"es": "La tabla en Snowflake.", "en": "The table in Snowflake."},
+          "alt": {"es": "Vista previa de la tabla AIRBYTE_FORES_GLOBAL en Snowflake con las columnas de código, año, entidad, continente y superficie", "en": "Preview of the AIRBYTE_FORES_GLOBAL table in Snowflake with the code, year, entity, continent and area columns"}
+        }
+      ],
+      "encontre": [
+        {
+          "es": "El mismo pipeline funcionó con otros datos: la tabla combinada, de 4.269 filas, llegó a Snowflake. Como en el proyecto de inflación, la carga y la sincronización fueron manuales.",
+          "en": "The same pipeline worked with other data: the combined table, with 4,269 rows, reached Snowflake. As in the inflation project, the load and the sync were manual."
+        }
+      ],
+      "distinto": [
+        {"es": "Revisaría las listas de países: 25 países y territorios con código quedaron afuera porque su nombre no coincidía (por ejemplo, Chequia o Cabo Verde).", "en": "Review the country lists: 25 countries and territories with a code were left out because their names did not match (for example, Czechia or Cape Verde)."},
+        {"es": "Evitaría que un país quede en dos continentes: Armenia, Azerbaiyán, Chipre, Georgia y Kazajistán aparecen dos veces.", "en": "Keep each country in a single continent: Armenia, Azerbaijan, Cyprus, Georgia and Kazakhstan appear twice."},
+        {"es": "Automatizaría la carga y la sincronización, que hice a mano.", "en": "Automate the load and the sync, which I did by hand."}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volume or price? Natural resources, 2010-2025 · Diego Robledo</title>
+<meta name="description" content="How did the weight of natural resources (hydrocarbons, metal mining and livestock) in Argentina&#x27;s gross value added change between 2010 and 2025, and how much of that change was real output and how much was relative price?">
+<link rel="alternate" hreflang="en" href="https://didacus7771.github.io/projects/resources-volume-price.html">
+<link rel="alternate" hreflang="es" href="https://didacus7771.github.io/es/proyectos/resources-volume-price.html">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<header class="barra">
+<div class="barra-interior">
+<a class="marca" href="../index.html">Diego Robledo</a>
+<a class="idioma" href="../es/proyectos/resources-volume-price.html" hreflang="es" lang="es" aria-label="Ver esta página en español">Español</a>
+</div>
+</header>
+<main id="contenido">
+<article class="relato">
+<p class="volver"><a href="../index.html">← Back to home</a></p>
+<h1>Volume or price? Natural resources in Argentina's economy, 2010-2025</h1>
+<dl class="ficha">
+<dt>Question</dt>
+<dd>How did the weight of natural resources (hydrocarbons, metal mining and livestock) in Argentina's gross value added change between 2010 and 2025, and how much of that change was real output and how much was relative price?</dd>
+<dt>Year</dt>
+<dd>2026</dd>
+<dt>Stack</dt>
+<dd>Python (pandas), PostgreSQL in Docker, Power BI</dd>
+</dl>
+
+<section class="seccion">
+<h2>What I did</h2>
+<ol class="pasos">
+<li>
+<p>I downloaded INDEC's file of gross output and gross value added by industry (base year 2004). For each industry I split the change in its share into two parts that add up exactly: the volume effect and the price effect. The first page of the dashboard shows the answer for livestock, hydrocarbons and metal mining.</p>
+<figure>
+<img src="../assets/img/resources-volume-price/01-respuesta.png" alt="Page 1: cards with the total change, volume effect and price effect for livestock, hydrocarbons and metal mining, and bars with both effects by industry" width="1600" height="926" loading="lazy">
+<figcaption>Dashboard page 1: total change, volume effect and price effect by industry, 2010-2025.</figcaption>
+</figure>
+</li>
+<li>
+<p>I computed each industry's share at current prices and in volume, on the same scale, and the relative price that links them. I loaded the data into PostgreSQL running in Docker: 9 tables and 5 views.</p>
+<figure>
+<img src="../assets/img/resources-volume-price/02-participacion.png" alt="Page 2: lines of the share at current prices and in volume, and lines of the relative price index of the three industries" width="1600" height="926" loading="lazy">
+<figcaption>Page 2: share at current prices and in volume, and relative price.</figcaption>
+</figure>
+</li>
+<li>
+<p>I repeated the decomposition year by year and in fixed 5-year blocks. I set the periods before looking at the results.</p>
+<figure>
+<img src="../assets/img/resources-volume-price/03-anio-por-anio.png" alt="Page 3: annual bars with the volume effect and the price effect of the selected industry, and a table of effects by period" width="1600" height="926" loading="lazy">
+<figcaption>Page 3: volume and price effects for each year, and cumulative by 5-year block.</figcaption>
+</figure>
+</li>
+<li>
+<p>I measured how much each industry added to real growth each year, with a control calculation at previous-year prices to correct the bias of an old base year.</p>
+<figure>
+<img src="../assets/img/resources-volume-price/04-motores.png" alt="Page 4: bars with each group&#x27;s contribution to real growth and lines with the cumulative contribution of the three industries" width="1600" height="926" loading="lazy">
+<figcaption>Page 4: each industry's contribution to real growth, annual and cumulative.</figcaption>
+</figure>
+</li>
+<li>
+<p>I added retained value: the part of each industry's gross output that remains as value added.</p>
+<figure>
+<img src="../assets/img/resources-volume-price/05-valor-retenido.png" alt="Page 5: lines of value added over gross output and a 2025 table by industry" width="1600" height="926" loading="lazy">
+<figcaption>Page 5: value added over gross output, by industry.</figcaption>
+</figure>
+</li>
+<li>
+<p>I closed the dashboard with the source, the method, the limits and a check: volume plus price equals the total change. The largest difference was 6.5E-15 percentage points, a computer rounding error.</p>
+<figure>
+<img src="../assets/img/resources-volume-price/06-metodo.png" alt="Page 6: text with source, method, periods and limits, and a card with the identity check" width="1600" height="926" loading="lazy">
+<figcaption>Page 6: method, limits and identity check.</figcaption>
+</figure>
+</li>
+</ol>
+</section>
+
+<section class="seccion">
+<h2>What I found</h2>
+<p>Between 2010 and 2025, the share of the three industries in value added barely moved: livestock fell 0.13 percentage points, hydrocarbons 0.09, and metal mining rose 0.04. Behind that result are two opposite movements. Livestock and hydrocarbons grew more than the rest of the economy (volume effect of +0.47 and +0.50 points), while their prices rose less than average (price effect of −0.60 and −0.59). Metal mining was the exception: it gained from price (+0.20) and lost from volume (−0.16).</p>
+<p>With 2010-2012 against 2023-2025 averages, the sign of each part holds. In livestock, price was the larger component of the change in 14 of the 15 years. The analysis describes what happened, not why.</p>
+</section>
+
+<section class="seccion">
+<h2>What I would do differently today</h2>
+<ul class="puntos">
+<li>Add external variables to study the price effect: today the analysis has no causal explanation.</li>
+<li>Make the final dashboard reproducible from code: I adjusted it by hand in Power BI Desktop, and the generator no longer reproduces the final version.</li>
+<li>Rerun the calculation when INDEC revises 2024 and 2025, which are provisional and preliminary data today.</li>
+</ul>
+</section>
+
+<ul class="enlaces">
+<li><a href="https://github.com/didacus7771/Proyectos_by_Diego_Robledo/tree/main/argentina_resources_volume_price">See the code on GitHub</a></li>
+<li><a href="https://github.com/didacus7771/Proyectos_by_Diego_Robledo/blob/main/argentina_resources_volume_price/dashboard/P-Sectores.pdf">Dashboard (PDF)</a></li>
+</ul>
+<p class="volver"><a href="../index.html">← Back to home</a></p>
+</article>
+</main>
+<footer class="pie">
+<p>© 2026 Diego Robledo. Static site, no cookies or analytics.</p>
+</footer>
+
+</body>
+</html>

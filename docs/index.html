@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diego Robledo · Data Analyst</title>
+<meta name="description" content="Portfolio of Diego Robledo, data analyst: end-to-end projects on public Argentine data, ETL pipelines and dashboards.">
+<link rel="alternate" hreflang="en" href="https://didacus7771.github.io/">
+<link rel="alternate" hreflang="es" href="https://didacus7771.github.io/es/">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<header class="barra">
+<div class="barra-interior">
+<a class="marca" href="index.html">Diego Robledo</a>
+<a class="idioma" href="es/index.html" hreflang="es" lang="es" aria-label="Ver esta página en español">Español</a>
+</div>
+</header>
+<main id="contenido">
+<section class="portada">
+<h1>Diego Robledo</h1>
+<p class="rol">Data Analyst</p>
+<p class="frase">Data analyst in Argentina (remote, UTC-3): AI model evaluator at Outlier, Data Science student and five years as a mathematics teacher.</p>
+<nav aria-label="Sections">
+<ul class="nav">
+<li><a href="#proyectos">Projects</a></li>
+<li><a href="#dashboards">Dashboards</a></li>
+<li><a href="#como-trabajo">How I work</a></li>
+<li><a href="#sobre-mi">About</a></li>
+<li><a href="#contacto">Contact</a></li>
+</ul>
+</nav>
+</section>
+
+<section id="proyectos" class="seccion">
+<h2>Featured projects</h2>
+<p class="intro">End-to-end data analysis projects built on public Argentine data: ingestion and cleaning, SQL modelling, analysis, a Power BI dashboard and a recommendation written in plain language.</p>
+<div class="destacados">
+<article class="tarjeta">
+<h3><a href="projects/resources-volume-price.html">Volume or price? Natural resources in Argentina's economy, 2010-2025</a></h3>
+<dl>
+<dt>Question</dt>
+<dd>How did the weight of natural resources (hydrocarbons, metal mining and livestock) in Argentina's gross value added change between 2010 and 2025, and how much of that change was real output and how much was relative price?</dd>
+<dt>Result</dt>
+<dd>The shares barely moved, but livestock and hydrocarbons gained from volume (+0.47 and +0.50 percentage points) and lost from price (−0.60 and −0.59).</dd>
+<dt>Stack</dt>
+<dd>Python (pandas), PostgreSQL in Docker, Power BI</dd>
+</dl>
+<ul class="enlaces">
+<li><a href="projects/resources-volume-price.html">Read the story</a></li>
+<li><a href="https://github.com/didacus7771/Proyectos_by_Diego_Robledo/tree/main/argentina_resources_volume_price">Code</a></li>
+<li><a href="https://github.com/didacus7771/Proyectos_by_Diego_Robledo/blob/main/argentina_resources_volume_price/dashboard/P-Sectores.pdf">Dashboard (PDF)</a></li>
+</ul>
+</article>
+<article class="tarjeta">
+<h3><a href="projects/inflation-forecast.html">Forecasting monthly inflation in Argentina</a></h3>
+<dl>
+<dt>Question</dt>
+<dd>Using only the history of Argentina's monthly CPI inflation, how far ahead and with what error can it be forecast better than a naive method, and in which inflation regimes does the forecast fail?</dd>
+<dt>Result</dt>
+<dd>Using only the history of the series, no model beat the naive forecast with an interval that supports it; the high-inflation regime accounts for about 60 % of its error.</dd>
+<dt>Stack</dt>
+<dd>Python, statsmodels, scikit-learn, MLflow, PostgreSQL in Docker, Power BI</dd>
+</dl>
+<ul class="enlaces">
+<li><a href="projects/inflation-forecast.html">Read the story</a></li>
+<li><a href="https://github.com/didacus7771/Proyectos_by_Diego_Robledo/tree/main/argentina_inflation_forecast">Code</a></li>
+<li><a href="https://github.com/didacus7771/Proyectos_by_Diego_Robledo/blob/main/argentina_inflation_forecast/dashboard/inflation_forecast.pdf">Dashboard (PDF)</a></li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="etl" class="seccion">
+<h2>2024 ETL projects (practice)</h2>
+<p class="intro">Practice pipelines focused on tooling (APIs, Airflow, Docker, Airbyte, Snowflake). They do not include a business question or a dashboard.</p>
+<div class="tabla-envoltura">
+<table class="tabla-etl">
+<thead>
+<tr><th scope="col">Folder</th><th scope="col">What it does</th><th scope="col">Links</th></tr>
+</thead>
+<tbody>
+<tr><td><code>weather_airflow</code></td><td>Pulls the 5-day forecast for Buenos Aires from the OpenWeatherMap API once a day with Airflow and appends it to a CSV without duplicates.</td><td><ul><li><a href="projects/weather-airflow.html">Story</a></li><li><a href="https://github.com/didacus7771/Proyectos_by_Diego_Robledo/tree/main/weather_airflow">Code</a></li></ul></td></tr>
+<tr><td><code>etl_yt</code></td><td>Extracts the comments of a YouTube video with the YouTube Data API v3, with an Airflow DAG.</td><td><ul><li><a href="projects/youtube-comments.html">Story</a></li><li><a href="https://github.com/didacus7771/Proyectos_by_Diego_Robledo/tree/main/etl_yt">Code</a></li></ul></td></tr>
+<tr><td><code>inflation_rate_project</code></td><td>Cleans a global inflation CSV (196 countries) with pandas; loading it into PostgreSQL on Docker and syncing it to Snowflake with Airbyte were manual.</td><td><ul><li><a href="projects/global-inflation-etl.html">Story</a></li><li><a href="https://github.com/didacus7771/Proyectos_by_Diego_Robledo/tree/main/inflation_rate_project">Code</a></li></ul></td></tr>
+<tr><td><code>forest_area_etl</code></td><td>The same pipeline applied to forest-area data by continent.</td><td><ul><li><a href="projects/forest-area-etl.html">Story</a></li><li><a href="https://github.com/didacus7771/Proyectos_by_Diego_Robledo/tree/main/forest_area_etl">Code</a></li></ul></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="dashboards" class="seccion">
+<h2>Tableau Public dashboards</h2>
+<p class="intro">Interactive visualizations published on Tableau Public.</p>
+<ul class="tableros">
+<li><a href="https://public.tableau.com/app/profile/diego.robledo/viz/RendimientodeEmpresasTecnologicas/Dashboard2"><img src="assets/img/tableau/nvidia-amd-intel-2024.png" alt="Dashboard thumbnail: Nvidia, AMD and Intel performance in 2024" width="800" height="600" loading="lazy"><span>Nvidia, AMD and Intel performance in 2024</span><small>Open in Tableau Public</small></a></li>
+<li><a href="https://public.tableau.com/app/profile/diego.robledo/viz/Mapamundial/Dashboard1"><img src="assets/img/tableau/world-population.png" alt="Dashboard thumbnail: World Population 2000-2023" width="800" height="600" loading="lazy"><span>World Population 2000-2023</span><small>Open in Tableau Public</small></a></li>
+<li><a href="https://public.tableau.com/app/profile/diego.robledo/viz/birth_rate_17369511550130/Dashboard1"><img src="assets/img/tableau/birth-rate.png" alt="Dashboard thumbnail: Birth Rate (per 1,000 inhabitants)" width="800" height="600" loading="lazy"><span>Birth Rate (per 1,000 inhabitants)</span><small>Open in Tableau Public</small></a></li>
+<li><a href="https://public.tableau.com/app/profile/diego.robledo/viz/Libro1_17160815376150/Dashboard3"><img src="assets/img/tableau/global-inflation.png" alt="Dashboard thumbnail: Global Inflation 2000-2022" width="800" height="600" loading="lazy"><span>Global Inflation 2000-2022</span><small>Open in Tableau Public</small></a></li>
+<li><a href="https://public.tableau.com/app/profile/diego.robledo/viz/top_videos/Dashboard1"><img src="assets/img/tableau/top20-youtube.png" alt="Dashboard thumbnail: Top 20 YouTube videos" width="800" height="600" loading="lazy"><span>Top 20 YouTube videos</span><small>Open in Tableau Public</small></a></li>
+</ul>
+</section>
+
+<section id="como-trabajo" class="seccion">
+<h2>How I work</h2>
+<p class="intro">In the featured projects:</p>
+<ul class="puntos">
+<li><strong>Question first.</strong> Each project defines the business question, the decision it supports and the metric before touching the data.</li>
+<li><strong>Definitions fixed in advance.</strong> Periods, regimes and model configurations are set before looking at the results, so they cannot be tuned to fit a story.</li>
+<li><strong>Every number has a source.</strong> Figures in the README and the dashboard are checked against the data files, and the pipeline reproduces the same files in a clean environment.</li>
+<li><strong>Limits stated.</strong> Each README says what the analysis does not show. No causal claims without data that supports them.</li>
+</ul>
+</section>
+
+<section id="herramientas" class="seccion">
+<h2>Tools</h2>
+<div class="herramientas">
+<div>
+<h3>In my published projects</h3>
+<ul class="etiquetas">
+<li>Python (pandas, NumPy, Matplotlib, statsmodels, scikit-learn)</li>
+<li>SQL · PostgreSQL</li>
+<li>Docker</li>
+<li>Power BI</li>
+<li>Tableau Public</li>
+<li>MLflow</li>
+<li>Apache Airflow</li>
+<li>Airbyte</li>
+<li>Snowflake</li>
+<li>Jupyter</li>
+<li>Git · GitHub</li>
+<li>APIs REST (OpenWeatherMap, YouTube Data API v3)</li>
+</ul>
+</div>
+<div>
+<h3>Work experience (Data Zeniths)</h3>
+<ul class="etiquetas">
+<li>AWS EC2</li>
+<li>AWS S3</li>
+<li>AWS RDS</li>
+<li>SQL Server</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="sobre-mi" class="seccion">
+<h2>About me</h2>
+<p>I live in Argentina and work remotely (UTC-3). I currently work as an AI model evaluator at Outlier and I am in the 3rd year of a Bachelor's degree in Data Science at UCASAL.</p>
+<p>Before data, I spent five years as a mathematics teacher, and it shows in how I explain results.</p>
+</section>
+
+<section id="contacto" class="seccion">
+<h2>Contact</h2>
+<p>I am looking for a remote, stable data analyst position.</p>
+<ul class="contacto">
+<li><a href="https://www.linkedin.com/in/diego-robledo-00829026b">LinkedIn</a></li>
+<li><a href="https://github.com/didacus7771">GitHub</a></li>
+<li><button type="button" id="ver-correo" class="boton" data-c="[112,114,102,49,111,108,100,112,106,67,58,52,114,106,104,108,103,104,111,101,114,117]" hidden>Show email</button><span id="correo"></span></li>
+</ul>
+</section>
+</main>
+<footer class="pie">
+<p>© 2026 Diego Robledo. Static site, no cookies or analytics.</p>
+</footer>
+<script>
+(function () {
+  var boton = document.getElementById("ver-correo");
+  var salida = document.getElementById("correo");
+  if (!boton || !salida) { return; }
+  boton.hidden = false;
+  boton.addEventListener("click", function () {
+    var c = JSON.parse(boton.getAttribute("data-c"));
+    var s = "";
+    for (var i = c.length - 1; i >= 0; i--) { s += String.fromCharCode(c[i] - 3); }
+    var a = document.createElement("a");
+    a.href = "mailto:" + s;
+    a.textContent = s;
+    salida.textContent = "";
+    salida.appendChild(a);
+    boton.hidden = true;
+  });
+})();
+</script>
+</body>
+</html>

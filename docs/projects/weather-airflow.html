@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buenos Aires weather forecast with Airflow · Diego Robledo</title>
+<meta name="description" content="Practice a small, complete pipeline: a public API, a clean table and a daily run with Apache Airflow.">
+<link rel="alternate" hreflang="en" href="https://didacus7771.github.io/projects/weather-airflow.html">
+<link rel="alternate" hreflang="es" href="https://didacus7771.github.io/es/proyectos/weather-airflow.html">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<header class="barra">
+<div class="barra-interior">
+<a class="marca" href="../index.html">Diego Robledo</a>
+<a class="idioma" href="../es/proyectos/weather-airflow.html" hreflang="es" lang="es" aria-label="Ver esta página en español">Español</a>
+</div>
+</header>
+<main id="contenido">
+<article class="relato">
+<p class="volver"><a href="../index.html">← Back to home</a></p>
+<h1>Buenos Aires weather forecast with Airflow</h1>
+<dl class="ficha">
+<dt>Purpose</dt>
+<dd>Practice a small, complete pipeline: a public API, a clean table and a daily run with Apache Airflow.</dd>
+<dt>Year</dt>
+<dd>2024</dd>
+<dt>Stack</dt>
+<dd>Python, pandas, Apache Airflow, OpenWeatherMap API, AWS EC2 (in 2024)</dd>
+</dl>
+
+<section class="seccion">
+<h2>What I did</h2>
+<ol class="pasos">
+<li>
+<p>I wrote a Python script that requests the Buenos Aires forecast from the OpenWeatherMap API for the next 5 days, in 3-hour steps, and builds a table with the date and the temperature in °C. I set it up as an Airflow DAG that saves the table to a CSV.</p>
+<figure>
+<pre><code class="language-python">from airflow import DAG
+from airflow.operators import PythonOperator
+from datetime import datetime, timedelta
+import requests
+import json
+import pandas as pd
+from datetime import datetime, timedelta
+
+default_args = {
+    'owner': 'didacus',
+    'start_date': datetime(2024, 2, 27),
+    'retries': 1,
+    'retry_delay': timedelta(minutes=5),
+}
+
+def obtener_datos_temperatura(api_key, ciudad, fecha_inicio, dias):
+    fecha_inicio_str = fecha_inicio.strftime('%Y-%m-%d')
+    fecha_fin = fecha_inicio + timedelta(days=dias)
+    fecha_fin_str = fecha_fin.strftime('%Y-%m-%d')
+    api_url = f'http://api.openweathermap.org/data/2.5/forecast?q={ciudad}&amp;appid={api_key}&amp;start={fecha_inicio_str}&amp;end={fecha_fin_str}&amp;units=metric'
+    response = requests.get(api_url)
+    data = json.loads(response.text)
+    df = pd.DataFrame({
+        'Fecha': [registro['dt_txt'] for registro in data['list']],
+        'Temperatura (Celsius)': [registro['main']['temp'] for registro in data['list']],
+    })
+
+    return df
+
+def guardar_datos_en_csv(df, nombre_archivo):
+    df.to_csv(nombre_archivo, index=False)
+
+def ejecutar_script(**kwargs):
+    clave_api = '********'
+    ciudad_buenos_aires = 'Buenos Aires, AR'
+    fecha_inicio = datetime(2024, 2, 27)</code></pre>
+<figcaption>The DAG in the instance's editor (2024 version).<span class="nota">Transcribed from a screenshot; sensitive data hidden.</span></figcaption>
+</figure>
+</li>
+<li>
+<p>To run Airflow, I launched an AWS EC2 instance with Ubuntu 22.04, type t2.small.</p>
+<figure>
+<img src="../assets/img/weather-airflow/02-ec2-instancia.png" alt="AWS console with the EC2 instance summary: Ubuntu 22.04, type t2.small and the Launch instance button" width="737" height="403" loading="lazy">
+<figcaption>Instance summary before launching it.</figcaption>
+</figure>
+</li>
+<li>
+<p>I installed Airflow on the instance and edited airflow.cfg so it reads the DAGs from the project folder.</p>
+<figure>
+<img src="../assets/img/weather-airflow/03-airflow-cfg.png" alt="The airflow.cfg file in the terminal, with the dags_folder line pointing to the weather_dag folder" width="727" height="652" loading="lazy">
+<figcaption>airflow.cfg with dags_folder pointing to the weather_dag folder.</figcaption>
+</figure>
+</li>
+<li>
+<p>The DAG appeared in the Airflow interface, scheduled once a day with one retry after 5 minutes if it fails.</p>
+<figure>
+<img src="../assets/img/weather-airflow/04-lista-dags.png" alt="Airflow DAG list with mi_dag, scheduled every 1 day, next to the example DAGs" width="817" height="258" loading="lazy">
+<figcaption>mi_dag in the Airflow list, with a daily schedule.</figcaption>
+</figure>
+</li>
+<li>
+<p>The ejecutar_script task finished successfully.</p>
+<figure>
+<img src="../assets/img/weather-airflow/05-dag-ejecutado.png" alt="Airflow graph view with the ejecutar_script task in success state" width="840" height="365" loading="lazy">
+<figcaption>One run of the DAG in Airflow.</figcaption>
+</figure>
+</li>
+</ol>
+</section>
+
+<section class="seccion">
+<h2>What I found</h2>
+<p>The DAG ran in Airflow on the EC2 instance and produced the CSV: each download has 40 rows, 5 days in 3-hour steps. In the 2026 review, the published code changed to append new rows to the CSV without duplicating dates, instead of overwriting it, and it no longer uses AWS. That review did not run the real API call or the DAG inside Airflow again.</p>
+</section>
+
+<section class="seccion">
+<h2>What I would do differently today</h2>
+<ul class="puntos">
+<li>Store observed temperatures, not only forecasts, and the history of how each forecast changes.</li>
+<li>Store the data in a database or object storage, not in a CSV next to the script. In 2024 the code had a function to upload the file to S3, but it was empty: it never uploaded any data.</li>
+<li>Keep humidity and wind, not only the temperature.</li>
+</ul>
+</section>
+
+<ul class="enlaces">
+<li><a href="https://github.com/didacus7771/Proyectos_by_Diego_Robledo/tree/main/weather_airflow">See the code on GitHub</a></li>
+</ul>
+<p class="volver"><a href="../index.html">← Back to home</a></p>
+</article>
+</main>
+<footer class="pie">
+<p>© 2026 Diego Robledo. Static site, no cookies or analytics.</p>
+</footer>
+
+</body>
+</html>

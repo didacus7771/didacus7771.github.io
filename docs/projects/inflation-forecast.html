@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forecasting monthly inflation in Argentina · Diego Robledo</title>
+<meta name="description" content="Using only the history of Argentina&#x27;s monthly CPI inflation, how far ahead and with what error can it be forecast better than a naive method, and in which inflation regimes does the forecast fail?">
+<link rel="alternate" hreflang="en" href="https://didacus7771.github.io/projects/inflation-forecast.html">
+<link rel="alternate" hreflang="es" href="https://didacus7771.github.io/es/proyectos/inflation-forecast.html">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<header class="barra">
+<div class="barra-interior">
+<a class="marca" href="../index.html">Diego Robledo</a>
+<a class="idioma" href="../es/proyectos/inflation-forecast.html" hreflang="es" lang="es" aria-label="Ver esta página en español">Español</a>
+</div>
+</header>
+<main id="contenido">
+<article class="relato">
+<p class="volver"><a href="../index.html">← Back to home</a></p>
+<h1>Forecasting monthly inflation in Argentina</h1>
+<dl class="ficha">
+<dt>Question</dt>
+<dd>Using only the history of Argentina's monthly CPI inflation, how far ahead and with what error can it be forecast better than a naive method, and in which inflation regimes does the forecast fail?</dd>
+<dt>Year</dt>
+<dd>2026</dd>
+<dt>Stack</dt>
+<dd>Python, statsmodels, scikit-learn, MLflow, PostgreSQL in Docker, Power BI</dd>
+</dl>
+
+<section class="seccion">
+<h2>What I did</h2>
+<ol class="pasos">
+<li>
+<p>I took INDEC's CPI series, from December 2016 to September 2026, and compared nine forecasting methods at 1, 3 and 6 months against the naive forecast, which repeats the last observed value. I validated with a rolling origin: at each date, every model is fitted only with the data available up to that point.</p>
+<figure>
+<img src="../assets/img/inflation-forecast/01-resultado.png" alt="Page 1: cards with the naive forecast&#x27;s mean error at 1, 3 and 6 months, and bars with each model&#x27;s error difference against the naive forecast" width="1367" height="715" loading="lazy">
+<figcaption>Dashboard page 1: each model's error difference against the naive forecast, with 95 % intervals.</figcaption>
+</figure>
+</li>
+<li>
+<p>Before evaluating any model, I defined three inflation regimes from the 3-month moving average: low, below 3 % a month; medium, from 3 % to below 6 %; high, 6 % or more. Then I measured the naive forecast's error in each one.</p>
+<figure>
+<img src="../assets/img/inflation-forecast/02-donde-falla-el-ingenuo.png" alt="Page 2: bars with the share of the naive forecast&#x27;s absolute error by inflation regime, and a table of the error by horizon and regime" width="1376" height="731" loading="lazy">
+<figcaption>Page 2: share of the naive forecast's error from each regime.</figcaption>
+</figure>
+</li>
+<li>
+<p>I compared actual inflation with the forecasts. The 2023 jumps weigh heavily, but without the 6 origins whose target month falls between August 2023 and January 2024, the conclusions do not change.</p>
+<figure>
+<img src="../assets/img/inflation-forecast/03-real-vs-pronostico.png" alt="Page 3: lines of actual monthly inflation, the naive forecast and one model&#x27;s forecast, from 2020 to 2026" width="1326" height="722" loading="lazy">
+<figcaption>Page 3: actual inflation, naive forecast and the selected model's forecast.</figcaption>
+</figure>
+</li>
+<li>
+<p>I trained a global gradient boosting model on 126 series (18 CPI series by 7 regions). I stored the results in PostgreSQL and logged 30 runs in MLflow.</p>
+<figure>
+<img src="../assets/img/inflation-forecast/04-panel-y-limites.png" alt="Page 4: tables of the 126-series panel and of the sensitivity test, and a list of limits" width="1316" height="680" loading="lazy">
+<figcaption>Page 4: 126-series panel, sensitivity and limits.</figcaption>
+</figure>
+</li>
+</ol>
+</section>
+
+<section class="seccion">
+<h2>What I found</h2>
+<p>Using only the history of the series, no model (moving averages, ETS, ARIMA, gradient boosting) beat the naive forecast with an interval that supports it, at 1, 3 or 6 months. The naive forecast's mean absolute error was 1.148 percentage points at 1 month, 1.890 at 3 months and 2.558 at 6 months.</p>
+<p>The useful part is knowing where it fails. The high-inflation regime has 18 of the 81 origins at 1 month, yet it accounts for 59.6 % of the naive forecast's total absolute error. At 1 month, the median error is 0.30 points in the low regime and 2.00 in the high regime.</p>
+</section>
+
+<section class="seccion">
+<h2>What I would do differently today</h2>
+<ul class="puntos">
+<li>Add exogenous variables, such as the exchange rate: the project uses only the history of the series.</li>
+<li>Validate with the data as they were available at each date, not with today's version.</li>
+<li>Correct for multiple comparisons when comparing nine methods with the naive forecast.</li>
+</ul>
+</section>
+
+<ul class="enlaces">
+<li><a href="https://github.com/didacus7771/Proyectos_by_Diego_Robledo/tree/main/argentina_inflation_forecast">See the code on GitHub</a></li>
+<li><a href="https://github.com/didacus7771/Proyectos_by_Diego_Robledo/blob/main/argentina_inflation_forecast/dashboard/inflation_forecast.pdf">Dashboard (PDF)</a></li>
+</ul>
+<p class="volver"><a href="../index.html">← Back to home</a></p>
+</article>
+</main>
+<footer class="pie">
+<p>© 2026 Diego Robledo. Static site, no cookies or analytics.</p>
+</footer>
+
+</body>
+</html>

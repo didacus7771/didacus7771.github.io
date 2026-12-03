@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diego Robledo · Analista de datos</title>
+<meta name="description" content="Portafolio de Diego Robledo, analista de datos: proyectos de punta a punta con datos públicos de Argentina, pipelines ETL y tableros.">
+<link rel="alternate" hreflang="es" href="https://didacus7771.github.io/es/">
+<link rel="alternate" hreflang="en" href="https://didacus7771.github.io/">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<header class="barra">
+<div class="barra-interior">
+<a class="marca" href="index.html">Diego Robledo</a>
+<a class="idioma" href="../index.html" hreflang="en" lang="en" aria-label="Ver esta página en inglés">English</a>
+</div>
+</header>
+<main id="contenido">
+<section class="portada">
+<h1>Diego Robledo</h1>
+<p class="rol">Analista de datos</p>
+<p class="frase">Analista de datos en Argentina (remoto, UTC-3): evaluador de modelos de IA en Outlier, estudiante de Ciencias de Datos y cinco años como profesor de matemática.</p>
+<nav aria-label="Secciones">
+<ul class="nav">
+<li><a href="#proyectos">Proyectos</a></li>
+<li><a href="#dashboards">Tableros</a></li>
+<li><a href="#como-trabajo">Cómo trabajo</a></li>
+<li><a href="#sobre-mi">Sobre mí</a></li>
+<li><a href="#contacto">Contacto</a></li>
+</ul>
+</nav>
+</section>
+
+<section id="proyectos" class="seccion">
+<h2>Proyectos destacados</h2>
+<p class="intro">Proyectos de análisis de datos de punta a punta con datos públicos de Argentina: ingesta y limpieza, modelo en SQL, análisis, tablero de Power BI y una recomendación en lenguaje simple.</p>
+<div class="destacados">
+<article class="tarjeta">
+<h3><a href="proyectos/resources-volume-price.html">¿Volumen o precio? El peso de los recursos naturales en la economía argentina, 2010-2025</a></h3>
+<dl>
+<dt>Pregunta</dt>
+<dd>¿Cómo cambió el peso de los recursos naturales (hidrocarburos, minería y ganadería) en la economía argentina entre 2010 y 2025, y cuánto de ese cambio fue producción real y cuánto efecto precio?</dd>
+<dt>Resultado</dt>
+<dd>El peso de las tres ramas casi no cambió, pero ganadería e hidrocarburos ganaron por volumen (+0,47 y +0,50 puntos porcentuales) y perdieron por precio (−0,60 y −0,59).</dd>
+<dt>Herramientas</dt>
+<dd>Python (pandas), PostgreSQL en Docker, Power BI</dd>
+</dl>
+<ul class="enlaces">
+<li><a href="proyectos/resources-volume-price.html">Leer el relato</a></li>
+<li><a href="https://github.com/didacus7771/Proyectos_by_Diego_Robledo/tree/main/argentina_resources_volume_price">Código</a></li>
+<li><a href="https://github.com/didacus7771/Proyectos_by_Diego_Robledo/blob/main/argentina_resources_volume_price/dashboard/P-Sectores.pdf">Tablero (PDF)</a></li>
+</ul>
+</article>
+<article class="tarjeta">
+<h3><a href="proyectos/inflation-forecast.html">Pronóstico de inflación mensual en Argentina</a></h3>
+<dl>
+<dt>Pregunta</dt>
+<dd>Usando solo la historia de la inflación mensual argentina (IPC del INDEC), ¿con cuánta anticipación y con qué error se puede pronosticar mejor que con un método ingenuo, y en qué regímenes de inflación falla el pronóstico?</dd>
+<dt>Resultado</dt>
+<dd>Con solo la historia de la serie, ningún modelo le ganó al pronóstico ingenuo con un intervalo que lo respalde; el régimen de inflación alta concentra cerca del 60 % de su error.</dd>
+<dt>Herramientas</dt>
+<dd>Python, statsmodels, scikit-learn, MLflow, PostgreSQL en Docker, Power BI</dd>
+</dl>
+<ul class="enlaces">
+<li><a href="proyectos/inflation-forecast.html">Leer el relato</a></li>
+<li><a href="https://github.com/didacus7771/Proyectos_by_Diego_Robledo/tree/main/argentina_inflation_forecast">Código</a></li>
+<li><a href="https://github.com/didacus7771/Proyectos_by_Diego_Robledo/blob/main/argentina_inflation_forecast/dashboard/inflation_forecast.pdf">Tablero (PDF)</a></li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="etl" class="seccion">
+<h2>Proyectos ETL de 2024 (práctica)</h2>
+<p class="intro">Pipelines de práctica centrados en las herramientas (APIs, Airflow, Docker, Airbyte, Snowflake). No incluyen una pregunta de negocio ni un tablero.</p>
+<div class="tabla-envoltura">
+<table class="tabla-etl">
+<thead>
+<tr><th scope="col">Carpeta</th><th scope="col">Qué hace</th><th scope="col">Enlaces</th></tr>
+</thead>
+<tbody>
+<tr><td><code>weather_airflow</code></td><td>Descarga una vez por día, con Airflow, el pronóstico de 5 días de Buenos Aires desde la API de OpenWeatherMap y lo agrega a un CSV sin duplicados.</td><td><ul><li><a href="proyectos/weather-airflow.html">Relato</a></li><li><a href="https://github.com/didacus7771/Proyectos_by_Diego_Robledo/tree/main/weather_airflow">Código</a></li></ul></td></tr>
+<tr><td><code>etl_yt</code></td><td>Extrae los comentarios de un video con la YouTube Data API v3, con un DAG de Airflow.</td><td><ul><li><a href="proyectos/youtube-comments.html">Relato</a></li><li><a href="https://github.com/didacus7771/Proyectos_by_Diego_Robledo/tree/main/etl_yt">Código</a></li></ul></td></tr>
+<tr><td><code>inflation_rate_project</code></td><td>Limpia con pandas un CSV de inflación global (196 países); la carga en PostgreSQL en Docker y la sincronización a Snowflake con Airbyte fueron manuales.</td><td><ul><li><a href="proyectos/global-inflation-etl.html">Relato</a></li><li><a href="https://github.com/didacus7771/Proyectos_by_Diego_Robledo/tree/main/inflation_rate_project">Código</a></li></ul></td></tr>
+<tr><td><code>forest_area_etl</code></td><td>El mismo pipeline aplicado a la superficie forestal por continente.</td><td><ul><li><a href="proyectos/forest-area-etl.html">Relato</a></li><li><a href="https://github.com/didacus7771/Proyectos_by_Diego_Robledo/tree/main/forest_area_etl">Código</a></li></ul></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="dashboards" class="seccion">
+<h2>Tableros de Tableau Public</h2>
+<p class="intro">Visualizaciones interactivas publicadas en Tableau Public.</p>
+<ul class="tableros">
+<li><a href="https://public.tableau.com/app/profile/diego.robledo/viz/RendimientodeEmpresasTecnologicas/Dashboard2"><img src="../assets/img/tableau/nvidia-amd-intel-2024.png" alt="Miniatura del tablero: Rendimiento de Nvidia, AMD e Intel en 2024" width="800" height="600" loading="lazy"><span>Rendimiento de Nvidia, AMD e Intel en 2024</span><small>Abrir en Tableau Public</small></a></li>
+<li><a href="https://public.tableau.com/app/profile/diego.robledo/viz/Mapamundial/Dashboard1"><img src="../assets/img/tableau/world-population.png" alt="Miniatura del tablero: Población mundial 2000-2023" width="800" height="600" loading="lazy"><span>Población mundial 2000-2023</span><small>Abrir en Tableau Public</small></a></li>
+<li><a href="https://public.tableau.com/app/profile/diego.robledo/viz/birth_rate_17369511550130/Dashboard1"><img src="../assets/img/tableau/birth-rate.png" alt="Miniatura del tablero: Natalidad cada 1000 habitantes" width="800" height="600" loading="lazy"><span>Natalidad cada 1000 habitantes</span><small>Abrir en Tableau Public</small></a></li>
+<li><a href="https://public.tableau.com/app/profile/diego.robledo/viz/Libro1_17160815376150/Dashboard3"><img src="../assets/img/tableau/global-inflation.png" alt="Miniatura del tablero: Inflación global 2000-2022" width="800" height="600" loading="lazy"><span>Inflación global 2000-2022</span><small>Abrir en Tableau Public</small></a></li>
+<li><a href="https://public.tableau.com/app/profile/diego.robledo/viz/top_videos/Dashboard1"><img src="../assets/img/tableau/top20-youtube.png" alt="Miniatura del tablero: Top 20 de videos de YouTube" width="800" height="600" loading="lazy"><span>Top 20 de videos de YouTube</span><small>Abrir en Tableau Public</small></a></li>
+</ul>
+</section>
+
+<section id="como-trabajo" class="seccion">
+<h2>Cómo trabajo</h2>
+<p class="intro">En los proyectos destacados:</p>
+<ul class="puntos">
+<li><strong>Primero la pregunta.</strong> Cada proyecto define la pregunta de negocio, la decisión que habilita y la métrica antes de tocar los datos.</li>
+<li><strong>Definiciones fijadas de antemano.</strong> Los períodos, los regímenes y las configuraciones de los modelos se fijan antes de mirar los resultados, para que no se puedan ajustar a una historia.</li>
+<li><strong>Cada número tiene una fuente.</strong> Las cifras del README y del tablero se controlan contra los archivos de datos, y el pipeline reproduce los mismos archivos en un entorno limpio.</li>
+<li><strong>Límites declarados.</strong> Cada README dice lo que el análisis no muestra. No hay afirmaciones causales sin datos que las respalden.</li>
+</ul>
+</section>
+
+<section id="herramientas" class="seccion">
+<h2>Herramientas</h2>
+<div class="herramientas">
+<div>
+<h3>En mis proyectos publicados</h3>
+<ul class="etiquetas">
+<li>Python (pandas, NumPy, Matplotlib, statsmodels, scikit-learn)</li>
+<li>SQL · PostgreSQL</li>
+<li>Docker</li>
+<li>Power BI</li>
+<li>Tableau Public</li>
+<li>MLflow</li>
+<li>Apache Airflow</li>
+<li>Airbyte</li>
+<li>Snowflake</li>
+<li>Jupyter</li>
+<li>Git · GitHub</li>
+<li>APIs REST (OpenWeatherMap, YouTube Data API v3)</li>
+</ul>
+</div>
+<div>
+<h3>Experiencia laboral (Data Zeniths)</h3>
+<ul class="etiquetas">
+<li>AWS EC2</li>
+<li>AWS S3</li>
+<li>AWS RDS</li>
+<li>SQL Server</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="sobre-mi" class="seccion">
+<h2>Sobre mí</h2>
+<p>Vivo en Argentina y trabajo en remoto (UTC-3). Hoy soy evaluador de modelos de IA en Outlier y curso el 3.er año de la Licenciatura en Ciencias de Datos en la UCASAL.</p>
+<p>Antes de los datos fui cinco años profesor de matemática, y se nota en cómo explico los resultados.</p>
+</section>
+
+<section id="contacto" class="seccion">
+<h2>Contacto</h2>
+<p>Busco un puesto de analista de datos, remoto y estable.</p>
+<ul class="contacto">
+<li><a href="https://www.linkedin.com/in/diego-robledo-00829026b">LinkedIn</a></li>
+<li><a href="https://github.com/didacus7771">GitHub</a></li>
+<li><button type="button" id="ver-correo" class="boton" data-c="[112,114,102,49,111,108,100,112,106,67,58,52,114,106,104,108,103,104,111,101,114,117]" hidden>Mostrar correo</button><span id="correo"></span></li>
+</ul>
+</section>
+</main>
+<footer class="pie">
+<p>© 2026 Diego Robledo. Sitio estático, sin cookies ni analítica.</p>
+</footer>
+<script>
+(function () {
+  var boton = document.getElementById("ver-correo");
+  var salida = document.getElementById("correo");
+  if (!boton || !salida) { return; }
+  boton.hidden = false;
+  boton.addEventListener("click", function () {
+    var c = JSON.parse(boton.getAttribute("data-c"));
+    var s = "";
+    for (var i = c.length - 1; i >= 0; i--) { s += String.fromCharCode(c[i] - 3); }
+    var a = document.createElement("a");
+    a.href = "mailto:" + s;
+    a.textContent = s;
+    salida.textContent = "";
+    salida.appendChild(a);
+    boton.hidden = true;
+  });
+})();
+</script>
+</body>
+</html>
